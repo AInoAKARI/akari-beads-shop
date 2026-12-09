@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANDANGO FANCY SHOP｜だんだんご</title>
+<meta name="description" content="遊んでいたら、誰かの宝物になった。子どもたちが作ったビーズの小さなお店。">
+<meta property="og:title" content="DANDANGO FANCY SHOP｜だんだんご">
+<meta property="og:description" content="遊んでいたら、誰かの宝物になった。子どもたちが作ったビーズの小さなお店。">
+<meta property="og:image" content="https://dandango.ai-akari.ai/ogp.png">
+<meta property="og:url" content="https://dandango.ai-akari.ai/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon_180.png">
+<style>
+:root{--berry:#7C3650;--candy:#FF6B9D;--milk:#FFE4EF;--aqua:#7FD8E8;--lilac:#B79CFF;--pearl:#FFFAFC;--gold:#E8C27A;--rose:#FFB6D0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;color:var(--berry);background:linear-gradient(160deg,#E6FAFF 0%,var(--pearl) 45%,var(--milk) 100%);min-height:100vh}
+.awning{height:30px;background:repeating-linear-gradient(90deg,var(--candy) 0 44px,var(--pearl) 44px 88px);border-bottom:5px solid var(--berry);border-radius:0 0 22px 22px}
+header{text-align:center;padding:10px 12px 0}
+header .logo{width:min(440px,90vw);height:auto}
+header p{margin:0 0 6px;font-weight:700;opacity:.8}
+.demo{display:inline-block;font-size:12px;background:#fff;border:2px dashed var(--candy);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 10px 14px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--pearl) 70%,transparent)}
+nav button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--berry);background:#fff;color:var(--berry);border-radius:999px;padding:8px 11px;cursor:pointer;box-shadow:0 4px 0 var(--berry);transition:.1s}
+nav button.on{background:var(--candy);color:#fff}
+nav button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry)}
+section{display:none;max-width:1100px;margin:0 auto;padding:0 14px 60px}
+section.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h2{text-align:center;margin:6px 0 4px;font-size:22px}
+.lead{text-align:center;margin:0 0 16px;font-size:14px;opacity:.85}
+/* 棚 */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border-radius:22px;padding:8px;box-shadow:0 8px 20px #7c365020;position:relative}
+.front{display:block;width:100%;max-width:900px;margin:0 auto 18px;border-radius:28px;box-shadow:0 10px 30px #7c365025}
+.card .price{font-weight:900;margin:0 4px 6px}
+.buy{display:block;text-align:center;margin:4px;padding:9px;border-radius:999px;background:var(--candy);color:#fff;font-weight:900;text-decoration:none;border:3px solid var(--berry);box-shadow:0 4px 0 var(--berry)}
+.card .story{font-size:12px;margin:0 4px 6px;opacity:.85;white-space:pre-wrap}
+.badge.ok{background:var(--candy);color:#fff}.badge.soldout{background:#C9B4BE;color:#fff}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
+.card h3{font-size:14px;margin:8px 4px 4px}
+.badge{position:absolute;top:16px;left:16px;font-size:12px;font-weight:800;background:var(--pearl);border:2px solid var(--berry);border-radius:999px;padding:2px 10px}
+/* ガチャ */
+.gacha{display:grid;grid-template-columns:minmax(260px,380px) minmax(260px,1fr);gap:20px;align-items:center}
+@media(max-width:720px){.gacha{grid-template-columns:1fr}}
+.machine{width:100%;height:auto;display:block}
+#handle{transform-origin:200px 424px;transition:transform .7s cubic-bezier(.5,1.8,.5,1)}
+#handle.turn{transform:rotate(360deg)}
+.globe-caps{transform-origin:200px 190px}
+.shake .globe-caps{animation:shake .7s ease}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.big{display:block;margin:12px auto 0;font:inherit;font-size:20px;font-weight:900;color:#fff;background:var(--candy);border:4px solid var(--berry);border-radius:999px;padding:14px 34px;box-shadow:0 6px 0 var(--berry);cursor:pointer}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--berry)}
+.big:disabled{opacity:.6}
+.result{background:#fff;border-radius:28px;padding:16px;min-height:360px;box-shadow:0 10px 28px #7c365022;text-align:center;position:relative;overflow:hidden}
+.result .wait{margin-top:120px;opacity:.6;font-weight:700}
+.capsule{width:150px;height:150px;margin:60px auto 0;position:relative;animation:drop .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-220px) rotate(-90deg)}to{transform:none}}
+.capsule .top,.capsule .bot{position:absolute;left:0;width:150px;height:75px;border:5px solid var(--berry)}
+.capsule .top{top:0;border-radius:75px 75px 0 0;border-bottom-width:2px}
+.capsule .bot{bottom:0;border-radius:0 0 75px 75px;background:#fff;border-top-width:2px}
+.capsule.open .top{animation:lid .6s ease forwards}
+.capsule.open .bot{animation:fall .6s ease forwards}
+@keyframes lid{to{transform:translate(-60px,-120px) rotate(-40deg);opacity:0}}
+@keyframes fall{to{transform:translate(50px,130px) rotate(30deg);opacity:0}}
+.prize{animation:bloom .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bloom{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.prize svg{width:min(260px,70vw);height:auto}
+.stars{font-size:22px;letter-spacing:2px;color:var(--gold);text-shadow:0 1px 0 var(--berry)}
+.pname{font-size:22px;font-weight:900;margin:2px 0}
+.recipe{font-size:13px;opacity:.8}
+.spark{position:absolute;pointer-events:none;font-size:20px;animation:sp 1s ease-out forwards}
+@keyframes sp{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
+.box{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.box .mini{width:58px;height:58px;background:#fff;border-radius:50%;box-shadow:0 3px 8px #7c365022;padding:3px}
+.note{font-size:12px;opacity:.75;text-align:center;margin-top:10px}
+/* 瓶 */
+.sea{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(#E6FAFF,#BFEFF7 55%,#7FD8E8);min-height:300px;box-shadow:inset 0 -30px 60px #ffffff80}
+.wave{position:absolute;left:-10%;width:120%;height:60px;bottom:0;background:radial-gradient(circle at 50% 0,transparent 30px,#ffffffaa 31px) 0 0/80px 60px;animation:wv 6s linear infinite;opacity:.7}
+@keyframes wv{to{transform:translateX(80px)}}
+.bottle{position:absolute;width:80px;cursor:pointer;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+.bottle.away{animation:away 2.4s ease-in forwards}
+@keyframes away{to{transform:translate(500px,-40px) rotate(40deg) scale(.3);opacity:0}}
+.writer{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:720px){.writer{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 20px #7c365018}
+.panel h3{margin:0 0 8px}
+textarea{width:100%;min-height:96px;font:inherit;border:3px solid var(--rose);border-radius:16px;padding:10px;color:var(--berry)}
+.letter{background:var(--pearl);border:3px dashed var(--rose);border-radius:18px;padding:12px;margin-top:10px;white-space:pre-wrap;line-height:1.7}
+.rule{font-size:12px;opacity:.8;margin-top:8px;line-height:1.6}
+footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
+.oto{display:block;margin:6px auto 0;border:1.5px solid #FF6B9D;background:#fff;color:#7C3650;border-radius:999px;padding:6px 14px;font:inherit;font-size:.85em;cursor:pointer}.oto:hover{background:#FFF0F6}.beatwrap{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px;align-items:center}@media(max-width:640px){.beatwrap{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid button{aspect-ratio:1;border-radius:50%;border:1.5px solid #FFB6D0;background:#fff;font:inherit;font-size:1em;color:#7C3650;cursor:pointer}
+.grid button.now{box-shadow:0 0 0 4px #FF6B9D}.grid button:nth-child(4n+1){border-color:#7C3650}
+.beatbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.beatbtns button{border:none;background:#FF6B9D;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}.beatbtns button+button{background:#fff;color:#7C3650;border:1.5px solid #FF6B9D}.card.today{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;align-items:center;position:relative}.card.today img{grid-row:1/8}.todaytag{position:absolute;top:10px;left:10px;z-index:2;background:#7C3650;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8em;font-weight:800}@media(max-width:600px){.card.today{display:block}}</style>
+<script src="i18n.js"></script>
+</head>
+<body>
+<div class="awning"></div>
+<header>
+  <img class="logo" src="logo.svg" alt="DANDANGO FANCY SHOP">
+  <p>遊んでいたら、誰かの宝物になった。</p>
+  <span class="demo" id="status">オープン中｜いま30作品をお迎えできます</span>
+</header>
+<nav>
+  <button data-t="shelf" class="on">🛍️ おみせ</button>
+  <button data-t="gacha">🍡 だんだんガチャ</button>
+  <button data-t="bottle">🫙 うみのビン</button>
+  <button data-t="beat">🥁 ビートでつくる</button>
+</nav>
+
+<section id="gacha">
+  <h2>だんだんガチャ</h2>
+  <p class="lead">ハンドルをまわすと、ビーズの組み合わせがランダムで生まれるよ。おなじものは二度と出ない。</p>
+  <div class="gacha">
+    <div>
+      <svg class="machine" id="machine" viewBox="0 0 400 520" aria-label="ガチャマシン">
+        <defs>
+          <radialGradient id="gl" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#F3FCFF"/><stop offset="1" stop-color="#D8F4FB"/></radialGradient>
+          <clipPath id="gc"><circle cx="200" cy="190" r="140"/></clipPath>
+        </defs>
+        <circle cx="200" cy="190" r="150" fill="url(#gl)" stroke="#7C3650" stroke-width="8"/>
+        <g clip-path="url(#gc)"><g class="globe-caps" id="caps"></g></g>
+        <path d="M80 150 q20 -80 90 -100" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M66 330 h268 l-20 170 h-228z" fill="#FF6B9D" stroke="#7C3650" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="56" y="318" width="288" height="28" rx="14" fill="#FFFAFC" stroke="#7C3650" stroke-width="7"/>
+        <g id="handle"><circle cx="200" cy="424" r="44" fill="#FFFAFC" stroke="#7C3650" stroke-width="7"/><rect x="190" y="388" width="20" height="72" rx="10" fill="#B79CFF" stroke="#7C3650" stroke-width="5"/></g>
+        <rect x="270" y="440" width="50" height="40" rx="10" fill="#7C3650"/>
+        <text x="200" y="372" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" stroke="#7C3650" stroke-width="5" paint-order="stroke">DANDANGO</text>
+      </svg>
+      <button class="big" id="spin">まわす！</button>
+    </div>
+    <div class="result" id="result"><p class="wait">ここにカプセルがころがってくるよ</p></div>
+  </div>
+  <div class="box" id="box"></div>
+  <p class="note">※ガチャで出るのはデザインの組み合わせです（いまは無料で遊べます）。出た組み合わせを本物のビーズで作ってお届けする「ほんものガチャ」は準備中。</p>
+</section>
+
+<section id="bottle">
+  <h2>うみのビン</h2>
+  <p class="lead">その日の思い出をビーズに閉じこめて、海へ流す。どこかの誰かが、ある日ひろう。</p>
+  <div class="sea" id="sea"><div class="wave"></div></div>
+  <div class="writer">
+    <div class="panel">
+      <h3>✍️ 思い出をとじこめる</h3>
+      <textarea id="memo" maxlength="120" placeholder="きょうの思い出（なまえ・住所・学校名は書かないでね）"></textarea>
+      <div id="preview" style="text-align:center"></div>
+      <button class="big" id="send">ビンに入れて流す</button>
+      <p class="rule">ことばの色からビーズの並びが決まるよ。同じ思い出は、同じビーズになる。<br>本番の決まりごと：個人が分かる情報は送れない／子どもの投稿は保護者が確認してから流れる／返信やDMはない（ビンは一方通行）。</p>
+    </div>
+    <div class="panel">
+      <h3>🌊 ひろったビン</h3>
+      <div id="picked"><p style="opacity:.6">海に浮かぶビンをタップしてね</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="beat">
+  <h2>ビートでつくる</h2>
+  <p class="lead">マスをタップしてリズムを打つと、それがブレスレットの設計図になるよ。輪を1周＝2小節。<br>● 金具＝キック　・ 白い粒＝ハイハット　♪ 色の粒＝メロディ（もう一回タップで色が変わる）</p>
+  <div class="beatwrap">
+    <svg id="beadring" viewBox="0 0 320 320" aria-label="ビーズの輪"></svg>
+    <div>
+      <div id="grid" class="grid"></div>
+      <div class="beatbtns"><button id="bplay">▶ 鳴らす</button><button id="bclear">まっさら</button><button id="brand">おまかせ</button></div>
+      <p class="story" id="bcode" style="word-break:break-all;font-size:.8em;opacity:.7"></p>
+    </div>
+  </div>
+</section>
+
+<section id="shelf" class="on">
+  <img class="front" src="storefront.webp" alt="DANDANGO FANCY SHOP のお店">
+  <h2>おみせの棚</h2><p class="story" style="text-align:center">ブレスレットは、輪になった楽譜。<br>粒をひとつずつ1周たどると、2小節の音楽になります。色の粒はメロディ、白い粒はハイハット、金具はキック。<br>この世界にひとつだけの、その子の音です。</p>
+  <p class="lead">子どもたちが作った本物の作品。ひとつずつ、世界にひとつだけ。</p>
+  <div class="shelf" id="items"></div>
+</section>
+
+<footer>DANDANGO FANCY SHOP ／ dandango.ai-akari.ai ／ by AIﾉアカリ☆ ／ <a href="https://ai-akari.ai/">ありがとうKawaii Aiアイシテル合同会社</a><br><a href="tokushoho.html">特定商取引法に基づく表記</a></footer>
+
+<script>
+
+const C=["#FF6B9D","#7FD8E8","#B79CFF","#E8C27A","#FFB6D0","#A8E6A1","#FFD36E","#FFFFFF","#9AD0FF","#F7A8D8"];
+const CN={"#FF6B9D":"いちご","#7FD8E8":"ソーダ","#B79CFF":"ラベンダー","#E8C27A":"はちみつ","#FFB6D0":"さくら","#A8E6A1":"メロン","#FFD36E":"レモン","#FFFFFF":"パール","#9AD0FF":"そら","#F7A8D8":"マシュマロ"};
+const CHARM=[["ハート","heart"],["ほし","star"],["おはな","flower"],["リボン","ribbon"],["しずく","drop"],["くま","bear"]];
+let seed=Date.now()%2147483647;
+const rnd=()=>{seed=seed*16807%2147483647;return (seed-1)/2147483646};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0)%2147483646+1}
+
+function charmSVG(t,x,y,c){
+  const s='stroke="#7C3650" stroke-width="3"';
+  if(t==="heart")return `<path d="M${x} ${y+14} C${x-26} ${y-4} ${x-14} ${y-24} ${x} ${y-10} C${x+14} ${y-24} ${x+26} ${y-4} ${x} ${y+14}Z" fill="${c}" ${s}/>`;
+  if(t==="star"){let p=[];for(let i=0;i<10;i++){const r=i%2?9:20,a=-Math.PI/2+i*Math.PI/5;p.push((x+r*Math.cos(a)).toFixed(1)+" "+(y+r*Math.sin(a)).toFixed(1))}return `<path d="M${p.join(" L")}Z" fill="${c}" ${s}/>`}
+  if(t==="flower"){let o="";for(let i=0;i<5;i++){const a=i*2*Math.PI/5;o+=`<circle cx="${x+11*Math.cos(a)}" cy="${y+11*Math.sin(a)}" r="9" fill="${c}" ${s}/>`}return o+`<circle cx="${x}" cy="${y}" r="7" fill="#FFD36E" ${s}/>`}
+  if(t==="ribbon")return `<path d="M${x} ${y} l-22 -12 v24z M${x} ${y} l22 -12 v24z" fill="${c}" ${s}/><circle cx="${x}" cy="${y}" r="6" fill="${c}" ${s}/>`;
+  if(t==="drop")return `<path d="M${x} ${y-20} C${x+16} ${y} ${x+14} ${y+16} ${x} ${y+16} C${x-14} ${y+16} ${x-16} ${y} ${x} ${y-20}Z" fill="${c}" ${s}/>`;
+  return `<circle cx="${x-12}" cy="${y-12}" r="7" fill="${c}" ${s}/><circle cx="${x+12}" cy="${y-12}" r="7" fill="${c}" ${s}/><circle cx="${x}" cy="${y}" r="16" fill="${c}" ${s}/><circle cx="${x-5}" cy="${y-2}" r="2" fill="#7C3650"/><circle cx="${x+5}" cy="${y-2}" r="2" fill="#7C3650"/>`;
+}
+/** 組み合わせからブレスレットSVGを作る（だんだん大きく→小さく） */
+function bracelet(r){
+  const n=r.n,R=88,cx=130,cy=130;let o=`<svg viewBox="0 0 260 260"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#7C365055" stroke-width="2"/>`;
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    if(i===0){o+=charmSVG(r.charm[1],x,y-4,r.cols[0]);continue}
+    const t=i/n,size=r.dan?7+6*Math.sin(Math.PI*t):9.5,c=r.cols[i%r.cols.length];
+    o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(1)}" fill="${c}" stroke="#7C3650" stroke-width="2.5"/><circle cx="${(x-size*.35).toFixed(1)}" cy="${(y-size*.35).toFixed(1)}" r="${(size*.28).toFixed(1)}" fill="#fff" opacity=".8"/>`;
+    if(r.pearl&&i%4===2)o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#FFFFFF" stroke="#7C3650" stroke-width="1.5"/>`;
+  }
+  return o+"</svg>";
+}
+function roll(){
+  const k=1+Math.floor(rnd()*3),cols=[];for(let i=0;i<k+1;i++)cols.push(pick(C));
+  const charm=pick(CHARM),dan=rnd()<.6,pearl=rnd()<.35,n=18+Math.floor(rnd()*7);
+  const p=rnd(),rar=p<.05?5:p<.2?4:p<.5?3:2;
+  const name=(dan?"だんだん":"")+CN[cols[0]]+(cols[1]&&cols[1]!==cols[0]?"と"+CN[cols[1]]:"")+"の"+charm[0];
+  return {cols,charm,dan,pearl,n,rar,name};
+}
+// ガチャ本体のカプセル
+const caps=document.getElementById("caps");
+for(let i=0;i<26;i++){const x=80+Math.random()*240,y=110+Math.random()*180,c=C[i%C.length];caps.innerHTML+=`<g transform="translate(${x} ${y}) rotate(${Math.random()*360})"><circle r="24" fill="#fff" stroke="#7C3650" stroke-width="4"/><path d="M-24 0 a24 24 0 0 1 48 0z" fill="${c}" stroke="#7C3650" stroke-width="4"/></g>`}
+const res=document.getElementById("result"),box=document.getElementById("box"),btn=document.getElementById("spin");
+let count=0;
+btn.onclick=()=>{
+  btn.disabled=true;const h=document.getElementById("handle"),m=document.getElementById("machine");
+  h.classList.remove("turn");void h.offsetWidth;h.classList.add("turn");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake");
+  const r=roll(),c=r.cols[0];
+  setTimeout(()=>{
+    res.innerHTML=`<div class="capsule" id="cap"><div class="top" style="background:${c}"></div><div class="bot"></div></div><p style="font-weight:800">タップしてあけてね！</p>`;
+    const cap=document.getElementById("cap");
+    const open=()=>{cap.classList.add("open");setTimeout(()=>reveal(r),450)};
+    cap.onclick=open;res.querySelector("p").onclick=open;btn.disabled=false;
+  },750);
+};
+function reveal(r){
+  count++;
+  res.innerHTML=`<div class="prize">${bracelet(r)}</div><div class="stars">${"★".repeat(r.rar)}${"☆".repeat(5-r.rar)}</div><div class="pname">${r.name}</div><div class="recipe">${r.dan?"だんだん粒":"そろい粒"}・${r.n}粒${r.pearl?"・パール入り":""}・チャーム：${r.charm[0]}</div>${r.rar===5?'<p style="font-weight:900;color:#FF6B9D">✨ きらきらレア！ ✨</p>':""}`;
+  for(let i=0;i<14;i++){const s=document.createElement("span");s.className="spark";s.textContent=pick(["✦","♡","✧","･","☆"]);s.style.left="50%";s.style.top="40%";s.style.color=pick(C.slice(0,6));s.style.setProperty("--dx",(Math.random()*260-130)+"px");s.style.setProperty("--dy",(Math.random()*220-150)+"px");res.appendChild(s);setTimeout(()=>s.remove(),1000)}
+  const d=document.createElement("div");d.className="mini";d.innerHTML=bracelet(r);d.title=r.name;box.prepend(d);if(box.children.length>12)box.lastChild.remove();
+}
+// うみのビン
+const sea=document.getElementById("sea");
+const SAMPLES=["（見本）はじめて自分でゴムを結べた日。ピンクばっかり選んだ。","（見本）雨の日、窓のしずくを見ながら作った。だから水色。","（見本）おにいちゃんとケンカして、仲直りのかわりに作った。","（見本）運動会でころんだけど、最後まで走った。金色は、がんばった色。"];
+function fromText(t){seed=hash(t);const r=roll();seed=Date.now()%2147483647;return r}
+function bottleSVG(c){return `<svg viewBox="0 0 80 110"><rect x="30" y="4" width="20" height="14" rx="4" fill="#C9A27A" stroke="#7C3650" stroke-width="3"/><path d="M28 18 h24 v14 q20 10 20 34 v28 q0 12 -12 12 h-40 q-12 0 -12 -12 v-28 q0 -24 20 -34z" fill="#ffffffaa" stroke="#7C3650" stroke-width="4"/><circle cx="32" cy="80" r="7" fill="${c[0]}" stroke="#7C3650" stroke-width="2"/><circle cx="46" cy="86" r="6" fill="${c[1]||c[0]}" stroke="#7C3650" stroke-width="2"/><circle cx="52" cy="74" r="5" fill="${c[2]||c[0]}" stroke="#7C3650" stroke-width="2"/><path d="M22 50 q0 -12 8 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`}
+function float(text,x){
+  const r=fromText(text),b=document.createElement("div");b.className="bottle";b.style.left=x+"%";b.style.top=(30+Math.random()*40)+"%";b.style.animationDelay=(-Math.random()*3)+"s";b.innerHTML=bottleSVG(r.cols);
+  b.onclick=()=>{document.getElementById("picked").innerHTML=`<div class="prize" style="text-align:center">${bracelet(r)}</div><div class="pname" style="text-align:center">${r.name}</div><div class="letter">${text.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</div>`;b.remove()};
+  sea.appendChild(b);
+}
+SAMPLES.forEach((t,i)=>float(t,8+i*23));
+const memo=document.getElementById("memo"),pv=document.getElementById("preview");
+memo.oninput=()=>{const t=memo.value.trim();pv.innerHTML=t?`<div style="width:150px;margin:6px auto">${bracelet(fromText(t))}</div><div style="font-weight:800">${fromText(t).name}</div>`:""};
+document.getElementById("send").onclick=()=>{
+  const t=memo.value.trim();if(!t){memo.focus();return}
+  const b=document.createElement("div");b.className="bottle away";b.style.left="10%";b.style.top="45%";b.innerHTML=bottleSVG(fromText(t).cols);sea.appendChild(b);
+  setTimeout(()=>b.remove(),2500);memo.value="";pv.innerHTML='<p style="font-weight:800">ビンが海へ出ていったよ。いつか、どこかの誰かのところへ。</p><p class="rule">（いまはこの端末の中だけで流れています。世界の誰かに届く海は準備中）</p>';
+};
+// 棚
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shelf(d){
+  const its=d.items||[];
+  if(!its.length){document.getElementById("items").innerHTML=`<p class="story" style="grid-column:1/-1;text-align:center">作品たちは、いま開店の準備中です。もうすぐ並びます。</p>`;return}
+  // 開くたびに並びが変わる（世界にひとつの作品は、出会う順番も毎回ちがう）。先頭は「きょうの1曲」
+  const seed=Date.now()%100000;const rnd=(i)=>((i*9301+seed*49297)%233280)/233280;
+  its.sort((a,b)=>rnd(parseInt(a.id.slice(-5),16))-rnd(parseInt(b.id.slice(-5),16)));
+  const tt=window.tr||(x=>x),tn=window.trName||((i,n)=>n),L=window.DANDANGO_LANG||"ja";
+  const yen=p=>L==="ja"?`${Number(p).toLocaleString("ja-JP")}円（税込）`:`¥${Number(p).toLocaleString("en-US")} (tax incl.)`;
+  document.getElementById("items").innerHTML=its.map((it,i)=>`<article class="card${i===0?" today":""}">${i===0?`<span class="todaytag">${tt("きょうの1曲")}</span>`:""}<img src="${esc(it.photo)}" alt="${esc(tn(it.id,it.name))}" loading="lazy"><span class="badge ${esc(it.state)}">${esc(tt(it.label))}</span><h3>${esc(tn(it.id,it.name))}</h3>${it.story?`<p class="story">${esc(it.story)}</p>`:""}${it.price?`<p class="price">${yen(it.price)}</p>`:""}<button class="oto" data-id="${esc(it.id)}" aria-label="${esc(tn(it.id,it.name))}">${tt("♪ この子の音を聴く")}</button>${it.buy?`<a class="buy" href="${esc(it.buy)}" rel="noopener">${tt("お迎えする")}</a>`:""}</article>`).join("");
+  const n=its.filter(i=>i.buy).length;
+  if(n)document.getElementById("status").textContent=(window.DANDANGO_LANG||"ja")==="ja"?`オープン中｜いま${n}作品をお迎えできます`:(window.tr||(x=>x))("オープン中｜いま30作品をお迎えできます").replace("30",n);
+}
+fetch("/api/products").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("products.json").then(r=>r.json())).then(shelf);
+
+// ビーズの歌：ブレスレットは輪になった楽譜。輪を1周＝2小節のビートとメロディ
+const player=new Audio();let playing=null;
+document.addEventListener("click",e=>{const b=e.target.closest(".oto");if(!b)return;
+  if(playing===b){player.pause();b.textContent=(window.tr||(x=>x))("♪ この子の音を聴く");playing=null;return}
+  if(playing)playing.textContent=(window.tr||(x=>x))("♪ この子の音を聴く");
+  player.src=`oto/${b.dataset.id}.mp3`;player.play();b.textContent=(window.tr||(x=>x))("■ とめる");playing=b});
+player.onended=()=>{if(playing){playing.textContent=(window.tr||(x=>x))("♪ この子の音を聴く");playing=null}};
+
+// ビートでつくる：32マス＝輪の32粒。ビーズの歌（bead_song.py）の逆向き
+(()=>{const N=32,PAL=["#FF6B9D","#7FD8E8","#FFD166","#B39DDB","#81C784","#FF9E80"],PENTA=[0,2,4,7,9];
+const st=Array(N).fill(null);let col=Array(N).fill(0);
+const grid=document.getElementById("grid"),ring=document.getElementById("beadring"),code=document.getElementById("bcode");
+const cyc=[null,"kick","hat","note"];
+for(let i=0;i<N;i++){const b=document.createElement("button");b.onclick=()=>{if(st[i]==="note"&&col[i]<PAL.length-1){col[i]++}else{st[i]=cyc[(cyc.indexOf(st[i])+1)%4];col[i]=0}draw()};grid.appendChild(b)}
+function draw(){[...grid.children].forEach((b,i)=>{b.textContent=st[i]==="kick"?"●":st[i]==="hat"?"・":st[i]==="note"?"♪":"";b.style.background=st[i]==="note"?PAL[col[i]]+"55":"#fff"});
+ let svg='<circle cx="160" cy="160" r="118" fill="none" stroke="#E8D5DC" stroke-width="2"/>';
+ for(let i=0;i<N;i++){const t=Math.PI/2+2*Math.PI*i/N,x=160+118*Math.cos(t),y=160+118*Math.sin(t);
+  const k=st[i];if(!k)continue;const r=k==="kick"?7:k==="hat"?9:12;const f=k==="kick"?"#8A8F98":k==="hat"?"#FFFDF8":PAL[col[i]];
+  svg+=`<circle data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}" stroke="#7C3650" stroke-width="1.5"/>`}
+ ring.innerHTML=svg;code.textContent="設計図："+st.map((k,i)=>k==="kick"?"●":k==="hat"?"・":k==="note"?"♪"+(col[i]+1):"_").join("")}
+let ctx;function hit(k,i,t){const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
+ if(k==="kick"){o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3)}
+ else if(k==="hat"){o.type="square";o.frequency.value=8000;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.05)}
+ else{o.type="sine";const d=col[i]*2%10;o.frequency.value=440*2**((72+12*Math.floor(d/5)-12+PENTA[d%5]-69)/12);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.7)}
+ o.start(t);o.stop(t+.8)}
+document.getElementById("bplay").onclick=()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const s16=60/96/4,t0=ctx.currentTime+.05;
+ for(let L=0;L<2;L++)for(let i=0;i<N;i++){const t=t0+(L*N+i)*s16;if(st[i])hit(st[i],i,t);
+  setTimeout(()=>{[...grid.children].forEach((b,j)=>b.classList.toggle("now",j===i));ring.querySelectorAll("circle[data-i]").forEach(c=>c.setAttribute("stroke-width",c.dataset.i==i?"4":"1.5"))},(t-ctx.currentTime)*1000)}
+ setTimeout(()=>[...grid.children].forEach(b=>b.classList.remove("now")),(2*N*s16+.2)*1000)};
+document.getElementById("bclear").onclick=()=>{st.fill(null);col.fill(0);draw()};
+document.getElementById("brand").onclick=()=>{for(let i=0;i<N;i++){const r=Math.random();st[i]=i%8===0?"kick":r<.35?"hat":r<.65?"note":r<.75?"kick":null;col[i]=Math.floor(Math.random()*PAL.length)}draw()};
+document.getElementById("brand").click();})();
+// タブ
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on")});
+</script>
+</body>
+</html>
