@@ -229,9 +229,9 @@ function chunks(text){
  return parts.slice(0,8);
 }
 function tokenize(text){return chunks(text).map(w=>{for(const[re,tk] of LEX){if(re.test(w))return{w,...tk,hit:true}}
- const x=hash(w);return{w,h:x%360,s:.32+((x>>9)%30)/100,v:.86+((x>>3)%12)/100,k:["c","c","p","m"][(x>>5)%4],c:null,m:0,hit:false}})}
+ const x=hash(w);return{w,h:x%360,s:.32+((x>>>9)%30)/100,v:.86+((x>>>3)%12)/100,k:["c","c","p","m"][(x>>>5)%4],c:null,m:0,hit:false}})}
 function build(text,accents,hops){
- const toks=tokenize(text||"だんだん");const R=rng(hash(text||"dandan"));
+ const words=tokenize(text);const toks=words.length?words:tokenize("だんだん");const R=rng(hash(text||"dandan"));
  const lens=toks.map(t=>Math.max(1,[...t.w].length)),tot=lens.reduce((a,b)=>a+b,0);
  let alloc=lens.map(l=>Math.max(3,Math.round(l/tot*N))),sum=alloc.reduce((a,b)=>a+b,0);
  while(sum>N){const i=alloc.indexOf(Math.max(...alloc));alloc[i]--;sum--}
