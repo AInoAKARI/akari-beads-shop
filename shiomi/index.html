@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>潮見｜DANDANGO</title>
+<meta name="description" content="海は、ずっと鳴っている。どこかから流れ着いたびんが、ひとつずつ輪になって歌う。">
+<meta property="og:title" content="潮見｜DANDANGO">
+<meta property="og:description" content="海は、ずっと鳴っている。">
+<meta property="og:image" content="https://ainoakari.github.io/akari-beads-shop/shiomi/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3a2f72;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+canvas{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ui{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;transition:opacity .6s;z-index:2}
+.ui.hide{opacity:0;pointer-events:none}
+.ui button,.ui a{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;color:#7C3650;background:rgba(255,255,255,.85);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.ui button.on{background:linear-gradient(90deg,#ff6b9d,#b79cff);color:#fff}
+.ui button.rec.on{background:#ff4d7d;color:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.6}}
+.gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:3;cursor:pointer;color:#fff;
+ background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.18),rgba(58,47,114,.0) 60%)}
+.gate b{font-size:clamp(28px,6vh,56px);letter-spacing:.3em;font-weight:900;text-shadow:0 0 24px rgba(183,156,255,.9)}
+.gate span{font-size:14px;letter-spacing:.3em;opacity:.85}
+.gate.off{display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="gate" id="gate"><b>潮見</b><span>海に耳をあてる</span></div>
+<div class="ui hide" id="ui">
+ <button id="bNext">次のびん</button>
+ <button id="bMic">叩いて聴かせる</button>
+ <button id="bRec" class="rec">録る</button>
+ <button id="bShape">縦にする</button>
+ <a href="../umi/">びんを流しに行く</a>
+</div>
+<script src="../umi/engine.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d");
+const P=new URLSearchParams(location.search);
+let TATE=P.get("v")==="tate";
+const now=new Date(),DAY=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+const night=()=>{const h=new Date().getHours();return h>=19||h<5};
+const MOON=(((now-Date.UTC(2000,0,6,18,14))/864e5)%29.530588853+29.530588853)%29.530588853,FULL=MOON>13.3&&MOON<16.2;
+const TR=rng(hash("tide"+DAY)),TIDE_H=Math.floor(TR()*360),TIDE=["凪","さざなみ","満ち潮","引き潮","うねり","鏡の潮","はぐれ潮"][Math.floor(TR()*7)];
+
+/* ---------- 画面 ---------- */
+let W=1920,H=1080,S=1;
+function fit(){W=TATE?1080:1920;H=TATE?1920:1080;cv.width=W;cv.height=H;
+ const k=Math.min(innerWidth/W,innerHeight/H);cv.style.width=W*k+"px";cv.style.height=H*k+"px";S=Math.min(W,H)/1080;$("bShape").textContent=TATE?"横にする":"縦にする"}
+addEventListener("resize",fit);fit();
+
+/* ---------- 番組（流れてくる順） ---------- */
+let SEA=[],photos={};
+fetch("../umi/sea.json").then(r=>r.json()).then(d=>{SEA=d.bottles;buildList()}).catch(buildList);
+let list=[],idx=0;
+function buildList(){
+ const R=rng(hash("shiomi"+DAY)),lore=LORE.filter(l=>!l.night||night()||FULL).slice(),works=SEA.slice();
+ const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ sh(lore);sh(works);list=[];
+ const fromHash=P.get("b");if(fromHash){try{const o=JSON.parse(decodeURIComponent(escape(atob(fromHash.replace(/-/g,"+").replace(/_/g,"/")))));list.push({t:String(o.t||"").slice(0,60),a:o.a||[],h:o.h|0,kind:"bin"})}catch(e){}}
+ while(lore.length||works.length){for(let k=0;k<2&&lore.length;k++)list.push(Object.assign({kind:"lore"},lore.shift()));if(works.length){const w=works.shift();list.push({t:w.name,kind:"work",w})}}
+ if(!cur)load(list[0]);
+}
+let cur=null,item=null,born=0,loops=0,textA=0;
+function load(x){item=x;if(!x)return;
+ if(x.kind==="work"){cur={beads:x.w.beads.map(([hex,k],i)=>({hex,k,big:i%8===0})),bpm:x.w.bpm||96,mood:0};
+  if(!photos[x.w.id]){const im=new Image();im.src="../p/"+x.w.id+".webp";photos[x.w.id]=im}}
+ else cur=build(x.t,x.a||[],x.h||0);
+ cur.bpm=follow.bpm||cur.bpm;born=performance.now();loops=0}
+function next(){idx=(idx+1)%Math.max(1,list.length);hachion();setTimeout(()=>load(list[idx]),60/((follow.bpm||96))*8*1000)}
+
+/* ---------- 音 ---------- */
+let ac=null,master=null,dest=null,playing=false,step=0,nextT=0,timer=null,lastStep=-1,ripples=[],hitGlow=new Array(N).fill(0);
+const UP=[0,2,4,7,9],DN=[0,3,5,7,10];
+function env(gn,t,a,d,p){gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(p,t+a);gn.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function pitchOf(b){const c=hexHsv(b.hex),sc=cur.mood<0?DN:UP,deg=Math.floor(c.h/360*sc.length*2);return 57+12*(c.v>.9?1:0)+sc[deg%sc.length]+12*Math.floor(deg/sc.length)}
+function osc(type,f,t,a,d,p){const o=ac.createOscillator(),gn=ac.createGain();o.type=type;o.frequency.value=f;env(gn,t,a,d,p);o.connect(gn).connect(master);o.start(t);o.stop(t+a+d+.05)}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function bead(b,t){const f=hz(pitchOf(b));
+ if(b.k==="m"){const len=ac.sampleRate*.05,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),gn=ac.createGain();hp.type="highpass";hp.frequency.value=7000;s.buffer=buf;env(gn,t,.002,.05,.14);s.connect(hp).connect(gn).connect(master);s.start(t)}
+ else if(b.k==="p"){osc("sine",f*2,t,.003,.6,.1);osc("sine",f*2*2.76,t,.003,.25,.04)}
+ else osc("triangle",f,t,.004,.32,.18);
+ if(b.big){const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(gn,t,.002,.22,.6);o.connect(gn).connect(master);o.start(t);o.stop(t+.3)}}
+function gm(prog,m,vel,t){const f=hz(m),v=vel/127*.22; // 潮の八音の楽器
+ if(prog===12)osc("triangle",f,t,.004,.45,v);else if(prog===10){osc("sine",f*2,t,.002,.9,v*.8);osc("sine",f*4.02,t,.002,.3,v*.2)}else{osc("sine",f*2,t,.002,1.2,v);osc("sine",f*5.4,t,.002,.2,v*.25)}}
+function hachion(){if(!ac)return;const st=60/(follow.bpm||96)/4,t0=ac.currentTime+.05;SHIO_HACHION.forEach(([s,p,m,v])=>gm(p,m,v,t0+s*st));station=performance.now()}
+let station=0;
+function bed(t,dur){if(!(FULL&&night()))return;[0,7,12].forEach(iv=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=110*Math.pow(2,(iv+TIDE_H%5)/12);gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(.03,t+dur*.4);gn.gain.linearRampToValueAtTime(.0001,t+dur);o.connect(gn).connect(master);o.start(t);o.stop(t+dur)})}
+function sched(){if(!cur)return;const dur=60/cur.bpm/4;
+ while(nextT<ac.currentTime+.12){const i=step%N;if(performance.now()-station>60/(follow.bpm||96)*8*1000){bead(cur.beads[i],nextT);
+   if(i===0){loops++;bed(nextT,dur*N);if(loops>4){next();loops=-99}}}
+  const tt=(nextT-ac.currentTime)*1000,ii=i;setTimeout(()=>{lastStep=ii;hitGlow[ii]=1},Math.max(0,tt));nextT+=dur;step++}}
+function start(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;dest=ac.createMediaStreamDestination();
+ master.connect(ac.destination);master.connect(dest);playing=true;nextT=ac.currentTime+.1;timer=setInterval(sched,25);$("gate").classList.add("off");hachion()}
+
+/* ---------- 叩いて聴かせる（ドラムに海が応える） ---------- */
+let mic=null,an=null,buf=null,prevE=0,lastHit=0,iois=[];
+const follow={bpm:0};
+async function micOn(){
+ if(mic){mic.getTracks().forEach(t=>t.stop());mic=null;$("bMic").classList.remove("on");follow.bpm=0;return}
+ try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}catch(e){return}
+ const src=ac.createMediaStreamSource(mic);an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);src.connect(an);
+ if(recMic)src.connect(dest);$("bMic").classList.add("on")}
+let recMic=true;
+function listen(){if(!an)return;an.getFloatTimeDomainData(buf);let e=0;for(const v of buf)e+=v*v;e=Math.sqrt(e/buf.length);
+ const t=performance.now();
+ if(e>.06&&e>prevE*1.8&&t-lastHit>90){
+  const ioi=t-lastHit;lastHit=t;if(ioi>150&&ioi<1500){iois.push(ioi);if(iois.length>8)iois.shift();
+   if(iois.length>=4){const m=iois.slice().sort((a,b)=>a-b)[iois.length>>1];let bpm=60000/m;while(bpm<70)bpm*=2;while(bpm>160)bpm/=2;follow.bpm=Math.round(follow.bpm?follow.bpm*.7+bpm*.3:bpm);if(cur)cur.bpm=follow.bpm}}
+  if(cur&&lastStep>=0){const b=cur.beads[lastStep];b.big=true;b.echo=1;bead(Object.assign({},b,{big:false}),ac.currentTime+.01);ripples.push({i:lastStep,t:t,strong:Math.min(1,e*6)})}}
+ prevE=prevE*.85+e*.15}
+
+/* ---------- 録る ---------- */
+let rec=null,recChunks=[];
+function recToggle(){
+ if(rec){rec.stop();return}
+ if(!ac)return;const st=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+ const mime=["video/mp4;codecs=avc1","video/webm;codecs=vp9,opus","video/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||"";
+ rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{});recChunks=[];
+ rec.ondataavailable=e=>e.data.size&&recChunks.push(e.data);
+ rec.onstop=()=>{const type=rec.mimeType||"video/webm",ext=type.includes("mp4")?"mp4":"webm",b=new Blob(recChunks,{type}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=`shiomi-${DAY}.${ext}`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);rec=null;$("bRec").classList.remove("on");$("bRec").textContent="録る"};
+ rec.start(500);$("bRec").classList.add("on");$("bRec").textContent="とめる"}
+
+/* ---------- 描く ---------- */
+const bubbles=Array.from({length:40},(_,i)=>({x:Math.random(),y:Math.random(),r:2+Math.random()*5,s:.02+Math.random()*.05}));
+function bg(t){const n=night(),gr=g.createLinearGradient(0,0,0,H);
+ if(n){gr.addColorStop(0,"#2f2664");gr.addColorStop(.45,"#4c3f8f");gr.addColorStop(1,"#3f9db0")}else{gr.addColorStop(0,"#fff1f7");gr.addColorStop(.4,"#f0e6ff");gr.addColorStop(1,"#9fe3ee")}
+ g.fillStyle=gr;g.fillRect(0,0,W,H);
+ if(n){g.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<60;i++){const x=(hash("s"+i)%1000)/1000*W,y=(hash("y"+i)%1000)/1000*H*.45,tw=.4+.6*Math.abs(Math.sin(t/900+i));g.globalAlpha=tw*.7;g.beginPath();g.arc(x,y,1.6*S,0,7);g.fill()}g.globalAlpha=1;
+  const mr=FULL?70*S:40*S,mg=g.createRadialGradient(W*.82,H*.12,1,W*.82,H*.12,mr*2.2);mg.addColorStop(0,"rgba(255,251,232,1)");mg.addColorStop(.35,"rgba(255,251,232,.9)");mg.addColorStop(1,"rgba(255,251,232,0)");g.fillStyle=mg;g.beginPath();g.arc(W*.82,H*.12,mr*2.2,0,7);g.fill()}
+ for(let L=0;L<3;L++){g.fillStyle=`rgba(255,255,255,${n?.06+L*.03:.18+L*.08})`;g.beginPath();g.moveTo(0,H);
+  for(let x=0;x<=W;x+=20){const y=H*(.72+L*.08)+Math.sin(x/(180+L*40)+t/(1400-L*200))*18*S+Math.sin(x/70+t/700)*5*S;g.lineTo(x,y)}g.lineTo(W,H);g.fill()}
+ g.fillStyle=n?"rgba(255,255,255,.25)":"rgba(255,255,255,.5)";bubbles.forEach(b=>{b.y-=b.s/60;if(b.y<-.05){b.y=1.05;b.x=Math.random()}g.beginPath();g.arc(b.x*W,b.y*H,b.r*S,0,7);g.fill()})}
+function ring(t){if(!cur)return;const cx=W/2,cy=TATE?H*.42:H*.47,R=(TATE?380:400)*S,rot=t/40000,age=(performance.now()-born)/1000,fade=Math.min(1,age/1.5);
+ const st=performance.now()-station<60/(follow.bpm||96)*8*1000;
+ g.save();g.globalAlpha=st?.25:fade;
+ g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=3*S;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+ if(item&&item.kind==="work"){const im=photos[item.w.id];if(im&&im.complete&&im.naturalWidth){g.save();g.beginPath();g.arc(cx,cy,R*.62,0,7);g.clip();const s=Math.max(R*1.24/im.naturalWidth,R*1.24/im.naturalHeight);g.globalAlpha*=.92;g.drawImage(im,cx-im.naturalWidth*s/2,cy-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);g.restore()}}
+ else{g.fillStyle=night()?"rgba(255,255,255,.08)":"rgba(255,255,255,.35)";g.beginPath();g.arc(cx,cy,R*.78,0,7);g.fill()}
+ cur.beads.forEach((b,i)=>{const a=i/N*Math.PI*2-Math.PI/2+rot,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,r=(b.big?36:26)*S*(1+hitGlow[i]*.18);
+  if(hitGlow[i]>.02){g.fillStyle=b.hex;g.globalAlpha=(st?.25:fade)*hitGlow[i]*.6;g.beginPath();g.arc(x,y,r*1.9,0,7);g.fill();g.globalAlpha=st?.25:fade}
+  g.fillStyle=b.hex;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(b.k==="m"){g.strokeStyle="#9aa0b5";g.lineWidth=4*S;g.stroke()}
+  const s=g.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);s.addColorStop(0,"rgba(255,255,255,.95)");s.addColorStop(.4,"rgba(255,255,255,.2)");s.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=s;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  if(b.big&&b.charm&&CHARM[b.charm]){g.fillStyle="#fff";g.font=`700 ${24*S}px sans-serif`;g.textAlign="center";g.fillText(CHARM[b.charm],x,y+8*S)}
+  hitGlow[i]*=.9});
+ ripples=ripples.filter(r=>{const k=(performance.now()-r.t)/900;if(k>1)return false;const a=r.i/N*Math.PI*2-Math.PI/2+rot,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
+  g.strokeStyle=`rgba(255,255,255,${(1-k)*.9})`;g.lineWidth=4*S*(1-k);g.beginPath();g.arc(x,y,(30+k*220*r.strong)*S,0,7);g.stroke();return true});
+ g.restore();
+ // ことば
+ const txt=item?(item.kind==="work"?item.t:item.t):"",from=item?(item.kind==="work"?"海の底から":item.kind==="bin"?(item.h>1?`${item.h}つの手をわたってきた`:"ながれついたびん"):"どこかの海から"):"";
+ const night_=night(),ink=night_?"#f6ecff":"#4a2a44";g.textAlign="center";
+ g.globalAlpha=fade*(st?.2:1);g.fillStyle=night_?"#ffc6dc":"#7C3650";g.font=`500 ${22*S}px "Zen Maru Gothic"`;g.fillText(from.split("").join(" "),cx,TATE?cy+R+110*S:cy+R+70*S);
+ g.fillStyle=ink;const fs=(TATE?48:42)*S;g.font=`700 ${fs}px "Zen Maru Gothic"`;const per=TATE?14:22,L=[];for(let i=0;i<txt.length&&L.length<3;i+=per)L.push(txt.slice(i,i+per));
+ L.forEach((l,i)=>g.fillText(l,cx,(TATE?cy+R+180*S:cy+R+130*S)+i*fs*1.4));g.globalAlpha=1}
+function chrome(t){const n=night();g.textAlign="left";g.fillStyle=n?"rgba(255,255,255,.85)":"rgba(124,54,80,.85)";
+ g.font=`900 ${34*S}px "Zen Maru Gothic"`;g.fillText("潮見",48*S,72*S);g.font=`500 ${20*S}px "Zen Maru Gothic"`;g.fillText(`きょうの潮　${TIDE}${FULL?"　·　満月":""}`,48*S,108*S);
+ g.textAlign="right";g.font=`500 ${18*S}px "Zen Maru Gothic"`;g.globalAlpha=.75;g.fillText("D A N D A N G O",W-48*S,72*S);if(follow.bpm){g.fillText(`海のテンポ ${follow.bpm}`,W-48*S,104*S)}g.globalAlpha=1;
+ if(performance.now()-station<60/(follow.bpm||96)*8*1000){const k=(performance.now()-station)/(60/(follow.bpm||96)*8*1000);g.textAlign="center";g.fillStyle=n?"#fff":"#7C3650";g.globalAlpha=Math.sin(k*Math.PI);g.font=`700 ${30*S}px "Zen Maru Gothic"`;g.fillText("潮 の 八 音",W/2,TATE?H*.42:H*.47);g.globalAlpha=1}}
+function frame(t){bg(t);ring(t);chrome(t);listen();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ---------- 操作 ---------- */
+$("gate").onclick=start;
+$("bNext").onclick=()=>{if(ac)next()};$("bMic").onclick=()=>{if(ac)micOn()};$("bRec").onclick=recToggle;
+$("bShape").onclick=()=>{TATE=!TATE;fit()};
+let hideT;function poke(){$("ui").classList.remove("hide");clearTimeout(hideT);hideT=setTimeout(()=>$("ui").classList.add("hide"),3000)}
+addEventListener("pointermove",poke);addEventListener("pointerdown",poke);
+addEventListener("keydown",e=>{if(e.key==="n")$("bNext").click();if(e.key==="r")recToggle();if(e.key==="m")$("bMic").click();if(e.key===" "&&!ac)start()});
+// 配信ソフトの中では自動で鳴り始める
+try{const t=new (window.AudioContext||window.webkitAudioContext)();if(t.state==="running"){t.close();start()}else t.close()}catch(e){}
+</script>
+</body>
+</html>
