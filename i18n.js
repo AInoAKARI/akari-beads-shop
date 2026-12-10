@@ -2,6 +2,9 @@
    言語は ?lang=xx → 端末の言語 の順で決まる。対応外の言語は英語。日本語は原文のまま。 */
 (() => {
 const T = {
+"すきな色やきもちを、言ってみて": {en:"Say a color or a feeling you like", zh:"说说你喜欢的颜色或心情", ko:"좋아하는 색이나 기분을 말해 보세요"},
+"ピンク、うみ、ほし、よる、きらきら…": {en:"pink, sea, star, night, sparkle…", zh:"粉色、大海、星星、夜晚、闪闪…", ko:"핑크, 바다, 별, 밤, 반짝반짝…"},
+"マイクで話す": {en:"Speak", zh:"用麦克风说", ko:"마이크로 말하기"},
 "遊んでいたら、誰かの宝物になった。": {en:"We were just playing — and it became someone's treasure.", zh:"玩着玩着，就成了某个人的宝物。", ko:"놀다 보니, 누군가의 보물이 되었어요."},
 "オープン中｜いま30作品をお迎えできます": {en:"Open now — 30 one-of-a-kind pieces are waiting for you", zh:"营业中｜现在有30件作品等你带回家", ko:"영업 중｜지금 30개의 작품을 데려갈 수 있어요"},
 "🛍️ おみせ": {en:"🛍️ Shop", zh:"🛍️ 小店", ko:"🛍️ 가게"},
