@@ -332,7 +332,7 @@ async function card(){await document.fonts.ready;const W=1080,H=1350,c=document.
  cur.beads.forEach((b,i)=>{const a=i/N*Math.PI*2-Math.PI/2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,r=b.big?40:29;g.fillStyle=b.hex;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(b.k==="m"){g.strokeStyle="#9aa0b5";g.lineWidth=5;g.stroke()}
   const s=g.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);s.addColorStop(0,"rgba(255,255,255,.95)");s.addColorStop(.4,"rgba(255,255,255,.2)");s.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=s;g.beginPath();g.arc(x,y,r,0,7);g.fill();
   if(b.big&&b.charm){g.fillStyle="#fff";g.font="700 30px sans-serif";g.fillText(CHARM[b.charm]||"",x,y+11)}});
- g.fillStyle=ink;g.font="700 46px 'Zen Maru Gothic'";const t=(state.pick?state.pick.t:state.text)||"";const L=[];for(let i=0;i<t.length&&L.length<3;i+=11)L.push(t.slice(i,i+11));L.forEach((l,i)=>g.fillText(l,cx,cy+16+i*60-(L.length-1)*30));
+ g.fillStyle=ink;g.font="700 46px 'Zen Maru Gothic'";const t=(state.pick?state.pick.t:state.text)||"";const L=wrapJa(t,11,3);L.forEach((l,i)=>g.fillText(l,cx,cy+16+i*60-(L.length-1)*30));
  g.font="500 28px 'Zen Maru Gothic'";g.fillStyle=NIGHT?"#ffc6dc":"#7C3650";g.fillText(`きょうの潮　${tideName}`,W/2,1190);g.globalAlpha=.7;g.font="500 24px 'Zen Maru Gothic'";g.fillText("どこかの海から流れ着いた、ひとつだけの輪。",W/2,1255);
  c.toBlob(b=>download("umi.png",b),"image/png")}
 async function throwBottle(){

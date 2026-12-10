@@ -90,3 +90,8 @@ function build(text,accents,hops){
 
 /* 潮の八音：海の時報（16分音符の位置, GM音色, 音高, 強さ） */
 const SHIO_HACHION=[[0,10,62,84],[4,12,62,91],[8,10,62,86],[12,9,60,88],[16,12,67,84],[20,12,69,83],[24,9,64,85],[28,10,60,78]];
+
+/* 句読点で区切って行に詰める */
+function wrapJa(t,per,max){const segs=(t||"").match(/[^、。！？!?]+[、。！？!?]?/g)||[];const L=[];let cur="";
+ for(const s of segs){if(cur&&[...cur+s].length>per){L.push(cur);cur=""}cur+=s;while([...cur].length>per){L.push([...cur].slice(0,per).join(""));cur=[...cur].slice(per).join("")}}
+ if(cur)L.push(cur);return L.slice(0,max||3)}
