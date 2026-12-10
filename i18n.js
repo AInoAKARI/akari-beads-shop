@@ -5,7 +5,7 @@ const T = {
 "すきな色やきもちを、言ってみて": {en:"Say a color or a feeling you like", zh:"说说你喜欢的颜色或心情", ko:"좋아하는 색이나 기분을 말해 보세요"},
 "ピンク、うみ、ほし、よる、きらきら…": {en:"pink, sea, star, night, sparkle…", zh:"粉色、大海、星星、夜晚、闪闪…", ko:"핑크, 바다, 별, 밤, 반짝반짝…"},
 "マイクで話す": {en:"Speak", zh:"用麦克风说", ko:"마이크로 말하기"},
-"遊んでいたら、誰かの宝物になった。": {en:"We were just playing — and it became someone's treasure.", zh:"玩着玩着，就成了某个人的宝物。", ko:"놀다 보니, 누군가의 보물이 되었어요."},
+"どこかの海から流れ着いた、ひとつだけの輪。": {en:"A single ring, washed ashore from some faraway sea.", zh:"从某片海漂来的，独一无二的环。", ko:"어딘가의 바다에서 떠밀려 온, 단 하나의 고리."},
 "オープン中｜いま30作品をお迎えできます": {en:"Open now — 30 one-of-a-kind pieces are waiting for you", zh:"营业中｜现在有30件作品等你带回家", ko:"영업 중｜지금 30개의 작품을 데려갈 수 있어요"},
 "🛍️ おみせ": {en:"🛍️ Shop", zh:"🛍️ 小店", ko:"🛍️ 가게"},
 "🍡 だんだんガチャ": {en:"🍡 Dandan Gacha", zh:"🍡 丸丸扭蛋", ko:"🍡 단단 가챠"},
@@ -36,8 +36,8 @@ const T = {
 "あと1個": {en:"Only 1", zh:"仅剩1件", ko:"1개 남음"},
 "特定商取引法に基づく表記": {en:"Legal notice (Japan)", zh:"特定商业交易法标示", ko:"특정상거래법 표기"},
 "作品たちは、いま開店の準備中です。もうすぐ並びます。": {en:"The pieces are getting ready for opening. They'll be on the shelf soon.", zh:"作品们正在为开店做准备，马上就会摆上货架。", ko:"작품들이 개점 준비 중이에요. 곧 진열돼요."},
-"子どもたちが作った本物の作品。ひとつずつ、値段とサイズが決まったものから「お迎え」できるようになるよ。": {en:"Real pieces made by children. Each one exists only once.", zh:"孩子们亲手做的真作品。每一件都只有一个。", ko:"아이들이 만든 진짜 작품. 하나하나가 세상에 하나뿐이에요."},
-"子どもたちが作った本物の作品。ひとつずつ、世界にひとつだけ。": {en:"Real pieces made by children. Each one exists only once.", zh:"孩子们亲手做的真作品。每一件都只有一个。", ko:"아이들이 만든 진짜 작품. 하나하나가 세상에 하나뿐이에요."},
+"ひとつずつ、世界にひとつだけ。値段とサイズが決まったものから「お迎え」できるようになるよ。": {en:"Each one exists only once. Pieces can be welcomed home once their price and size are set.", zh:"每一个，世上只有一个。定好价格和尺寸的，就可以带回家。", ko:"하나하나, 세상에 단 하나. 가격과 크기가 정해진 것부터 데려갈 수 있어요."},
+"ひとつずつ、世界にひとつだけ。どこから来たのかは、輪だけが知っている。": {en:"Each one exists only once. Where it came from, only the ring knows.", zh:"每一个，世上只有一个。它从哪里来，只有环自己知道。", ko:"하나하나, 세상에 단 하나. 어디서 왔는지는 고리만 알아요."},
 "きょうの1曲": {en:"Today's song", zh:"今日一曲", ko:"오늘의 한 곡"},
 "粒をひとつずつ1周たどると、2小節の音楽になります。色の粒はメロディ、白い粒はハイハット、金具はキック。": {en:"Follow the beads one lap around and you get two bars of music. Colored beads are melody, white beads are hi-hat, metal parts are kick.", zh:"沿着珠子绕一圈，就是两小节音乐。彩色珠子是旋律，白色珠子是踩镲，金属配件是底鼓。", ko:"비즈를 한 바퀴 따라가면 2마디의 음악이 돼요. 색 비즈는 멜로디, 흰 비즈는 하이햇, 금속 장식은 킥."}
 };
