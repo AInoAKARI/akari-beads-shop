@@ -1,0 +1,156 @@
+{
+  "title": "潮の返事 / A Tide Replies",
+  "version": 1,
+  "url": "https://ainoakari.github.io/akari-beads-shop/shiomi/reply/",
+  "example": "https://ainoakari.github.io/akari-beads-shop/shiomi/reply/#10201021.02120102",
+  "format": "URL#incoming.reply — each part is exactly 8 digits. 0 rest, 1 original pitch, 2 octave up. Both voices play together at 96 bpm. Omit .reply to invite an answer. To pass on a reply, move it to incoming. No text or IDs.",
+  "source": "https://github.com/AInoAKARI/e-midi/tree/a797f010bd87f7244a04d43aeca55168345d4dea/examples/eight-waves",
+  "emotion_source": "authored_performance_cue_not_measured",
+  "timestamp_basis": "fixed score epoch; live sender must retimestamp",
+  "source_cues": [
+    {
+      "beat": 0,
+      "offset_ms": 0,
+      "word": "深層",
+      "pitch": 62,
+      "program": 10,
+      "velocity": 84,
+      "valence": 68,
+      "arousal": 45,
+      "tension": 60,
+      "bounce": true,
+      "frame_hex": "e04d442d3c01776176653230343500c02cc89901000000",
+      "color": [
+        111,
+        210,
+        239
+      ]
+    },
+    {
+      "beat": 1,
+      "offset_ms": 625,
+      "word": "残響",
+      "pitch": 62,
+      "program": 12,
+      "velocity": 91,
+      "valence": 68,
+      "arousal": 47,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d442f3c00776176653230343571c22cc89901000000",
+      "color": [
+        199,
+        172,
+        251
+      ]
+    },
+    {
+      "beat": 2,
+      "offset_ms": 1250,
+      "word": "星",
+      "pitch": 62,
+      "program": 10,
+      "velocity": 86,
+      "valence": 68,
+      "arousal": 49,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d44313c007761766532303435e2c42cc89901000000",
+      "color": [
+        244,
+        164,
+        203
+      ]
+    },
+    {
+      "beat": 3,
+      "offset_ms": 1875,
+      "word": "青磁",
+      "pitch": 60,
+      "program": 9,
+      "velocity": 88,
+      "valence": 68,
+      "arousal": 51,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d44333c00776176653230343553c72cc89901000000",
+      "color": [
+        255,
+        204,
+        135
+      ]
+    },
+    {
+      "beat": 4,
+      "offset_ms": 2500,
+      "word": "軌道",
+      "pitch": 67,
+      "program": 12,
+      "velocity": 84,
+      "valence": 68,
+      "arousal": 53,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d44353c007761766532303435c4c92cc89901000000",
+      "color": [
+        165,
+        231,
+        192
+      ]
+    },
+    {
+      "beat": 5,
+      "offset_ms": 3125,
+      "word": "薄明",
+      "pitch": 69,
+      "program": 12,
+      "velocity": 83,
+      "valence": 68,
+      "arousal": 55,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d44373c00776176653230343535cc2cc89901000000",
+      "color": [
+        128,
+        168,
+        252
+      ]
+    },
+    {
+      "beat": 6,
+      "offset_ms": 3750,
+      "word": "潮騒",
+      "pitch": 64,
+      "program": 9,
+      "velocity": 85,
+      "valence": 68,
+      "arousal": 57,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d44393c007761766532303435a6ce2cc89901000000",
+      "color": [
+        241,
+        240,
+        185
+      ]
+    },
+    {
+      "beat": 7,
+      "offset_ms": 4375,
+      "word": "渡航",
+      "pitch": 60,
+      "program": 10,
+      "velocity": 78,
+      "valence": 68,
+      "arousal": 59,
+      "tension": 60,
+      "bounce": false,
+      "frame_hex": "e04d443b3c00776176653230343517d12cc89901000000",
+      "color": [
+        227,
+        177,
+        242
+      ]
+    }
+  ]
+}
