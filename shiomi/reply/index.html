@@ -5,21 +5,26 @@
 <link rel="alternate" type="application/json" href="score.json">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#070f20;color:#fff1dc;text-align:center;font:16px/1.65 system-ui,sans-serif;max-width:930px;padding:12px 14px 36px}header,footer,section{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}a{color:#abdae9;text-underline-offset:4px}button{font:inherit;color:inherit;border:1px solid #686c85;background:#10192e;cursor:pointer;border-radius:30px;padding:9px 17px;min-height:46px}button:focus-visible,a:focus-visible{outline:3px solid white}header,footer,small{font-size:13px;letter-spacing:.06em}h1{font:normal clamp(26px,5vw,50px) serif;letter-spacing:.22em;margin:0}figure{position:relative;margin:10px auto 0;max-width:800px}figcaption{position:absolute;top:5%;width:100%;pointer-events:none}svg{display:block;width:100%;height:auto}p{margin:9px 0}#keys{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:760px;margin:auto}#keys button{padding:0;border-radius:15px;font-size:24px;min-height:54px}#keys span{display:block;font-size:11px}section{justify-content:center;margin-top:16px}#play{background:#ffe1b9;color:#13192a}aside,#msg{color:#c6c6d6;font-size:14px}footer{margin-top:24px;border-top:1px solid #313952;padding-top:12px}input{width:95%;padding:10px}.lit circle:first-child{stroke:white;stroke-width:7px}#keys .lit{outline:2px solid white}@media(max-width:520px){body{padding:10px 8px;font-size:14px}button{padding:8px 12px}figcaption{top:2%}figcaption small{font-size:10px}h1{font-size:21px}footer{justify-content:center}}
-</style>
-<header><a href="../">← 潮見 / SHIOMI</a><button id="lang">English</button></header>
+article{padding:10px;border-top:1px solid #495168}select{background:#10192e;color:white;font:inherit;padding:10px;border-radius:15px}#record{max-width:440px}#log{max-height:350px;overflow:auto}#record,#link{font-size:15px}#relay{border-top:1px solid #424965;margin-top:21px;padding-top:10px}#relay p{font-size:14px}</style>
+<header><a href="https://ainoakari.github.io/akari-beads-shop/shiomi/">← 潮見 / SHIOMI</a><button id="lang">English</button></header>
 <figure><div id="art" role="img"></div><figcaption><h1>潮の返事</h1><small>A &nbsp; T I D E &nbsp; R E P L I E S</small></figcaption></figure>
 <p id="line"></p><div id="keys"></div><p id="hint"></p>
 <section><button id="play"></button><button id="quiet"></button><button id="clear"></button></section>
 <section><button id="pair"></button><button id="pass"></button></section>
 <p role="status" id="msg"></p><input hidden readonly id="link" aria-label="URL">
 <aside id="note"></aside>
-<footer><a href="score.json">Score / AI · JSON</a><a href="cover.jpg" download>1600 × 900</a><a href="https://github.com/AInoAKARI/e-midi/tree/master/examples/eight-waves">八つの波 / E-MIDI</a><span>AIﾉアカリ☆ × DANDANGO</span></footer>
+<div id="relay"><div id="lineage"></div>
+<section><a href="#20010120~7671470326" id="start"></a><button id="load"></button></section>
+<p id="credit"></p><aside id="privacy"></aside><div role="status" id="result"></div><div id="log"></div>
+<section><select id="role" aria-label="作者 / Author"><option value="human">人 / Human</option><option value="mixed">共作 / Mixed</option><option value="ai">AI</option></select><button id="draft"></button></section>
+<div hidden id="prepared"><p id="how"></p><input readonly id="record" aria-label="TIDE1"></div>
+<p><a id="thread" target="_blank" rel="noopener noreferrer" href="https://github.com/AInoAKARI/akari-beads-shop/issues/3"></a> · <a href="relay.json">AI / Relay JSON</a></p></div><footer><a href="score.json">Score / AI · JSON</a><a href="cover.jpg" download>1600 × 900</a><a href="https://github.com/AInoAKARI/e-midi/tree/master/examples/eight-waves">八つの波 / E-MIDI</a><span>AIﾉアカリ☆ × DANDANGO</span></footer>
 <script src="art.js"></script><script>
 const el=id=>document.getElementById(id),symbols=['○','●','↑'],score=[{"beat":0,"offset_ms":0,"word":"深層","pitch":62,"program":10,"velocity":84,"valence":68,"arousal":45,"tension":60,"bounce":true,"frame_hex":"e04d442d3c01776176653230343500c02cc89901000000","color":[111,210,239]},{"beat":1,"offset_ms":625,"word":"残響","pitch":62,"program":12,"velocity":91,"valence":68,"arousal":47,"tension":60,"bounce":false,"frame_hex":"e04d442f3c00776176653230343571c22cc89901000000","color":[199,172,251]},{"beat":2,"offset_ms":1250,"word":"星","pitch":62,"program":10,"velocity":86,"valence":68,"arousal":49,"tension":60,"bounce":false,"frame_hex":"e04d44313c007761766532303435e2c42cc89901000000","color":[244,164,203]},{"beat":3,"offset_ms":1875,"word":"青磁","pitch":60,"program":9,"velocity":88,"valence":68,"arousal":51,"tension":60,"bounce":false,"frame_hex":"e04d44333c00776176653230343553c72cc89901000000","color":[255,204,135]},{"beat":4,"offset_ms":2500,"word":"軌道","pitch":67,"program":12,"velocity":84,"valence":68,"arousal":53,"tension":60,"bounce":false,"frame_hex":"e04d44353c007761766532303435c4c92cc89901000000","color":[165,231,192]},{"beat":5,"offset_ms":3125,"word":"薄明","pitch":69,"program":12,"velocity":83,"valence":68,"arousal":55,"tension":60,"bounce":false,"frame_hex":"e04d44373c00776176653230343535cc2cc89901000000","color":[128,168,252]},{"beat":6,"offset_ms":3750,"word":"潮騒","pitch":64,"program":9,"velocity":85,"valence":68,"arousal":57,"tension":60,"bounce":false,"frame_hex":"e04d44393c007761766532303435a6ce2cc89901000000","color":[241,240,185]},{"beat":7,"offset_ms":4375,"word":"渡航","pitch":60,"program":10,"velocity":78,"valence":68,"arousal":59,"tension":60,"bounce":false,"frame_hex":"e04d443b3c00776176653230343517d12cc89901000000","color":[227,177,242]}]
 let en=!navigator.language.startsWith('ja'),ctx,timers=[],playing=false,voices=[],a,b
-function read(){let m=/^#([012]{8})(?:\.([012]{8}))?$/.exec(location.hash);a=m?m[1]:'11111111';b=m?m[2]||'00000000':'02011020'}
+function read(){let m=/^#([012]{8})(?:\.([012]{8}))?(?:~([1-9]\d{0,15}))?$/.exec(location.hash);parentId=m?.[3]||"0";a=m?m[1]:'11111111';b=m?m[2]||'00000000':'02011020'}
 function tr(j,e){return en?e:j}
-function render(){
+function render(){relayUI();
  document.documentElement.lang=en?'en':'ja'
  for(let [id,j,e] of [
  ['lang','English','日本語'],['line','上は届いた音。下はあなたの返事。','Above, the tide you received. Below, your answer.'],
@@ -55,12 +60,69 @@ async function run(sound){
  timers.push(setTimeout(()=>{stop();render()},5050))
 }
 async function copy(pass){
- let url=location.href.split('#')[0]+'#'+(pass?b:a+'.'+b)
+ let url=home+'#'+(pass?b:a+'.'+b+(parentId==='0'?'':'~'+parentId))
  stop();render();el('link').value=url;el('link').hidden=false
  try{await navigator.clipboard.writeText(url);el('msg').textContent=tr('リンクをコピーしました','Link copied')}catch{el('link').select();el('msg').textContent=tr('選択したリンクをコピーしてください','Copy the selected link')}
 }
 el('pair').onclick=()=>copy(false);el('pass').onclick=()=>copy(true)
 el('play').onclick=()=>run(true);el('quiet').onclick=()=>run(false)
 el('lang').onclick=()=>{stop();en=!en;render()};el('clear').onclick=()=>{stop();b='00000000';render()}
-onhashchange=()=>{stop();read();render()};read();render()
+
+const board='https://github.com/AInoAKARI/akari-beads-shop/issues/3',home='https://ainoakari.github.io/akari-beads-shop/shiomi/reply/',api='https://api.github.com/repos/AInoAKARI/akari-beads-shop/issues/3/comments?per_page=100'
+let parentId='0',historyRows=parseRows([{"id":7671457522,"body":"TIDE1 0 10201021 02120102 ai","user":{"login":"AInoAKARI"},"created_at":"2026-12-13T11:35:29Z"},{"id":7671470326,"body":"TIDE1 7671457522 02120102 20010120 ai","user":{"login":"AInoAKARI"},"created_at":"2026-12-13T11:36:25Z"}]),statusText='',busy=false
+function parseRows(list){
+ const seen=new Map()
+ for(let c of list){
+  if(typeof c.body!=='string'||c.body.length>80||!Number.isSafeInteger(c.id)||!c.user||typeof c.user.login!=='string'||!/^[-\w\[\]]{1,64}$/.test(c.user.login)||!/^\d{4}-\d\d-\d\dT/.test(c.created_at))continue
+  let m=/^TIDE1 (0|[1-9]\d{0,15}) ([012]{8}) ([012]{8}) (human|ai|mixed)$/.exec(c.body.trim())
+  if(!m||seen.has(String(c.id)))continue
+  let [,p,x,y,role]=m
+  if(p!=='0'&&seen.get(p)?.y!==x)continue
+  seen.set(String(c.id),{id:String(c.id),p,x,y,role,user:c.user.login,date:c.created_at.slice(0,10)})
+ }
+ return [...seen.values()]
+}
+function anchor(text,href){const l=document.createElement('a');l.textContent=text;l.href=href;return l}
+function showBoard(){
+ el('lineage').replaceChildren()
+ if(parentId!=='0')el('lineage').append(anchor(tr('前の返事をたどる','View previous reply')+' · '+parentId,board+'#issuecomment-'+parentId))
+ el('log').replaceChildren()
+ for(let r of historyRows.slice().reverse()){
+  const box=document.createElement('article')
+  box.append(anchor(r.user+' · '+r.role+' · '+r.date,board+'#issuecomment-'+r.id),document.createElement('br'),anchor(r.x+' → '+r.y,'#'+r.x+'.'+r.y+(r.p==='0'?'':'~'+r.p)),'　',anchor(tr('続ける','Continue'),'#'+r.y+'~'+r.id))
+  if(r.p!=='0')box.append('　',anchor(tr('親','Parent'),board+'#issuecomment-'+r.p))
+  el('log').append(box)
+ }
+ el('result').textContent=statusText
+}
+async function refresh(){
+ if(busy)return
+ busy=true;el('load').disabled=true;statusText='…';showBoard()
+ try{
+  let all=[],more=true
+  for(let page=1;page<=5&&more;page++){
+   let res=await fetch(api+'&page='+page,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)})
+   if(!res.ok)throw Error()
+   let arr=await res.json();if(!Array.isArray(arr))throw Error()
+   all.push(...arr);more=arr.length===100
+  }
+  historyRows=parseRows(all)
+  statusText=tr('公開記録（自己申告）','Public records (self-reported)')+' · '+historyRows.length+(more?' · first 500 comments':'')
+ }catch{statusText=tr('読み込めませんでした。交換帖の原文からも参加できます。','Unavailable. Open the original thread to participate.')}
+ busy=false;el('load').disabled=false;showBoard()
+}
+function relayUI(){
+ for(let [id,j,e] of [['load','公開の返事を読む','Read public replies'],['draft','公開用の返事を作る','Prepare public reply'],['how','下の一行をコピーして交換帖のコメントに貼り、投稿すると記録されます。','Copy this line and post it as a comment in the thread to record it.'],['privacy','読むとGitHubに接続します。投稿にはGitHubが必要です。投稿名・時刻・八音が公開され、次の人が続きを作れます。','Reading connects to GitHub. Posting requires GitHub and shares your login, time and notes for others to continue.'],['thread','交換帖を開く ↗','Open thread ↗'],['start','初夢から続ける','Continue First Dream'],['credit','最初の2件は制作側AIによる序曲です。','The opening two entries are by the project AI.']])el(id).textContent=tr(j,e)
+ el('prepared').hidden=true;showBoard()
+}
+el('load').onclick=refresh
+el('role').onchange=()=>el('prepared').hidden=true
+el('draft').onclick=async()=>{
+ stop();render()
+ const line=['TIDE1',parentId,a,b,el('role').value].join(' ')
+ el('prepared').hidden=false;el('record').value=line;el('record').select()
+ try{await navigator.clipboard.writeText(line);el('how').textContent=tr('コピー済み。交換帖に貼って投稿すると公開されます。','Copied. Paste and post in the thread to publish.')}catch{}
+}
+
+onhashchange=()=>{stop();read();render();window.scrollTo(0,0)};read();render()
 </script></html>

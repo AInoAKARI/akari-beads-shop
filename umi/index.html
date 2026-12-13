@@ -159,7 +159,7 @@ body.shiomi .start.on{display:flex}
  <details><summary>ひろったびん <span id="zN">0</span></summary><div class="zukan" id="zukan" style="margin-top:10px"></div></details>
 </section>
 
-<footer>DANDANGO<br><a href="../shiomi/">潮見</a>　·　<a href="../">海辺の店</a><br>ありがとうKawaii Aiアイシテル合同会社</footer>
+<footer><a id="tideRelay" href="../shiomi/reply/">この輪を八音にして、誰かに渡す</a><br>ことばは渡さず、粒の並びだけを音にします。<br>DANDANGO<br><a href="../shiomi/">潮見</a>　·　<a href="../">海辺の店</a><br>ありがとうKawaii Aiアイシテル合同会社</footer>
 </main>
 <div class="start" id="start">海に耳をあてる</div>
 <div class="toast" id="toast"></div>
@@ -210,6 +210,14 @@ function ringSVG(B,R,small){let h="";
  return h}
 const DEFS=`<defs><radialGradient id="shine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
 function draw(){
+ const relay=document.getElementById('tideRelay')
+ if(relay && cur.beads.length>=8){
+ const voice=Array.from({length:8},(_,i)=>{
+ const chunk=cur.beads.slice(Math.floor(i*cur.beads.length/8),Math.floor((i+1)*cur.beads.length/8))
+ return chunk.some(x=>x.big||x.mark)?2:chunk.filter(x=>x.k==="p"||x.k==="m").length>=2?0:1
+ }).join("")
+ relay.href="../shiomi/reply/#"+voice
+ }
  const R=168;
  svg.innerHTML=DEFS+`<circle r="${R}" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"/><circle r="${R-40}" fill="rgba(255,255,255,${NIGHT?.1:.35})"/>`+ringSVG(cur.beads,R)+`<circle id="head" r="5" fill="#fff" stroke="#ff6b9d" stroke-width="2" cx="0" cy="${-R-30}" opacity="0"/>`;
  svg.classList.toggle("rainbow",!!cur.rainbow);
