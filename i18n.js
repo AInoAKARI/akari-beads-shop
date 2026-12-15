@@ -6,6 +6,8 @@ const T = {
 "ピンク、うみ、ほし、よる、きらきら…": {en:"pink, sea, star, night, sparkle…", zh:"粉色、大海、星星、夜晚、闪闪…", ko:"핑크, 바다, 별, 밤, 반짝반짝…"},
 "マイクで話す": {en:"Speak", zh:"用麦克风说", ko:"마이크로 말하기"},
 "どこかの海から流れ着いた、ひとつだけの輪。": {en:"A single ring, washed ashore from some faraway sea.", zh:"从某片海漂来的，独一无二的环。", ko:"어딘가의 바다에서 떠밀려 온, 단 하나의 고리."},
+"もうすぐオープン｜作品を準備中": {en:"Opening soon — pieces in preparation", zh:"即将开业｜作品准备中", ko:"곧 오픈｜작품 준비 중"},
+"もうすぐオープン｜30作品を準備中": {en:"Opening soon — 30 pieces in preparation", zh:"即将开业｜30件作品准备中", ko:"곧 오픈｜30개 작품 준비 중"},
 "オープン中｜いま30作品をお迎えできます": {en:"Open now — 30 one-of-a-kind pieces are waiting for you", zh:"营业中｜现在有30件作品等你带回家", ko:"영업 중｜지금 30개의 작품을 데려갈 수 있어요"},
 "🛍️ おみせ": {en:"🛍️ Shop", zh:"🛍️ 小店", ko:"🛍️ 가게"},
 "🍡 だんだんガチャ": {en:"🍡 Dandan Gacha", zh:"🍡 丸丸扭蛋", ko:"🍡 단단 가챠"},
