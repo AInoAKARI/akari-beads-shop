@@ -102,7 +102,7 @@ footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
 <header>
   <img class="logo" src="logo.svg" alt="DANDANGO FANCY SHOP">
   <p>どこかの海から流れ着いた、ひとつだけの輪。</p>
-  <span class="demo" id="status">オープン中｜いま30作品をお迎えできます</span>
+  <span class="demo" id="status">もうすぐオープン｜作品を準備中</span>
 </header>
 <nav>
   <button data-t="shelf" class="on">🛍️ おみせ</button>
@@ -270,7 +270,9 @@ function shelf(d){
   const yen=p=>L==="ja"?`${Number(p).toLocaleString("ja-JP")}円（税込）`:`¥${Number(p).toLocaleString("en-US")} (tax incl.)`;
   document.getElementById("items").innerHTML=its.map((it,i)=>`<article class="card${i===0?" today":""}" data-id="${esc(it.id)}" data-tags="${esc((it.tags||[]).join(" "))} ${esc(it.name)}">${i===0?`<span class="todaytag">${tt("きょうの1曲")}</span>`:""}<img src="${esc(it.photo)}" alt="${esc(tn(it.id,it.name))}" loading="lazy"><span class="badge ${esc(it.state)}">${esc(tt(it.label))}</span><h3>${esc(tn(it.id,it.name))}</h3>${it.story?`<p class="story">${esc(it.story)}</p>`:""}${it.price?`<p class="price">${yen(it.price)}</p>`:""}<button class="oto" data-id="${esc(it.id)}" aria-label="${esc(tn(it.id,it.name))}">${tt("♪ この子の音を聴く")}</button>${it.buy?`<a class="buy" href="${esc(it.buy)}" rel="noopener">${tt("お迎えする")}</a>`:""}</article>`).join("");
   const n=its.filter(i=>i.buy).length;
-  if(n)document.getElementById("status").textContent=(window.DANDANGO_LANG||"ja")==="ja"?`オープン中｜いま${n}作品をお迎えできます`:(window.tr||(x=>x))("オープン中｜いま30作品をお迎えできます").replace("30",n);
+  // 見出しは「実際に買える数」だけを言う。0件なら準備中
+  if(!n)document.getElementById("status").textContent=tt("もうすぐオープン｜30作品を準備中").replace("30",its.length);
+  else document.getElementById("status").textContent=(window.DANDANGO_LANG||"ja")==="ja"?`オープン中｜いま${n}作品をお迎えできます`:(window.tr||(x=>x))("オープン中｜いま30作品をお迎えできます").replace("30",n);
 }
 fetch("/api/products").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("products.json").then(r=>r.json())).then(shelf);
 
