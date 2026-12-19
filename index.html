@@ -101,6 +101,7 @@ footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
 <div class="awning"></div>
 <header>
   <img class="logo" src="logo.svg" alt="DANDANGO FANCY SHOP">
+  <p>愛野あかり♡×AIﾉアカリ☆ 音を着るファンシーショップ</p>
   <p>どこかの海から流れ着いた、ひとつだけの輪。</p>
   <span class="demo" id="status">もうすぐオープン｜作品を準備中</span>
 </header>
@@ -173,7 +174,7 @@ footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
 
 <section id="shelf" class="on">
   <img class="front" src="storefront.webp" alt="DANDANGO FANCY SHOP のお店">
-  <h2>おみせの棚</h2><p class="story" style="text-align:center">ブレスレットは、輪になった楽譜。<br>粒をひとつずつ1周たどると、2小節の音楽になります。色の粒はメロディ、白い粒はハイハット、金具はキック。<br>この世界にひとつだけの、その子の音です。</p><div class="talk"><label for="talkin">すきな色やきもちを、言ってみて</label><div class="talkrow"><input id="talkin" type="text" placeholder="ピンク、うみ、ほし、よる、きらきら…" autocomplete="off"><button id="talkmic" type="button" aria-label="マイクで話す">🎤</button></div><p id="talkout" class="talkout" aria-live="polite"></p></div>
+  <h2>おみせの棚</h2><p class="story" style="text-align:center">ブレスレットは、輪になった楽譜。<br>粒をひとつずつ1周たどると、2小節の音楽になります。色の粒はメロディ、白い粒はハイハット、金具はキック。<br><span id="ring-sound-copy">世界にひとつ、その輪だけの音です</span></p><div class="talk"><label for="talkin">すきな色やきもちを、言ってみて</label><div class="talkrow"><input id="talkin" type="text" placeholder="ピンク、うみ、ほし、よる、きらきら…" autocomplete="off"><button id="talkmic" type="button" aria-label="マイクで話す">🎤</button></div><p id="talkout" class="talkout" aria-live="polite"></p></div>
   <p class="lead">ひとつずつ、世界にひとつだけ。どこから来たのかは、輪だけが知っている。</p>
   <div class="shelf" id="items"></div>
 </section>
@@ -181,6 +182,19 @@ footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
 <footer>DANDANGO FANCY SHOP ／ <a href="umi/">うみのびん</a> ／ <a href="shiomi/reply/#20010120~7671470326">八音でつなぐ「潮の返事」</a> ／ by AIﾉアカリ☆ ／ <a href="https://ai-akari.ai/">ありがとうKawaii Aiアイシテル合同会社</a><br><a href="tokushoho.html">特定商取引法に基づく表記</a></footer>
 
 <script>
+
+// 更新した2つの文言だけ、既存の多言語表示を補完する。
+(()=>{
+  const labels={
+    en:["A one-of-a-kind sound, unique to this ring.","♪ Hear this ring's sound"],
+    zh:["世界上独一无二、只属于这个环的声音。","♪ 聆听这个环的声音"],
+    ko:["세상에 하나뿐인, 이 고리만의 소리예요.","♪ 이 고리의 소리 듣기"]
+  }[window.DANDANGO_LANG];
+  if(!labels) return;
+  const copy=document.getElementById("ring-sound-copy"),key=copy.textContent,tr=window.tr||(s=>s);
+  window.tr=s=>s===key?labels[0]:s==="♪ この輪の音を聴く"?labels[1]:tr(s);
+  copy.textContent=labels[0];
+})();
 
 const C=["#FF6B9D","#7FD8E8","#B79CFF","#E8C27A","#FFB6D0","#A8E6A1","#FFD36E","#FFFFFF","#9AD0FF","#F7A8D8"];
 const CN={"#FF6B9D":"いちご","#7FD8E8":"ソーダ","#B79CFF":"ラベンダー","#E8C27A":"はちみつ","#FFB6D0":"さくら","#A8E6A1":"メロン","#FFD36E":"レモン","#FFFFFF":"パール","#9AD0FF":"そら","#F7A8D8":"マシュマロ"};
@@ -242,7 +256,7 @@ function reveal(r){
 }
 // うみのビン
 const sea=document.getElementById("sea");
-const SAMPLES=["（見本）はじめて自分でゴムを結べた日。ピンクばっかり選んだ。","（見本）雨の日、窓のしずくを見ながら作った。だから水色。","（見本）おにいちゃんとケンカして、仲直りのかわりに作った。","（見本）運動会でころんだけど、最後まで走った。金色は、がんばった色。"];
+const SAMPLES=["（見本）雨の日、窓のしずくを見ながら作った。だから水色。"];
 function fromText(t){seed=hash(t);const r=roll();seed=Date.now()%2147483647;return r}
 function bottleSVG(c){return `<svg viewBox="0 0 80 110"><rect x="30" y="4" width="20" height="14" rx="4" fill="#C9A27A" stroke="#7C3650" stroke-width="3"/><path d="M28 18 h24 v14 q20 10 20 34 v28 q0 12 -12 12 h-40 q-12 0 -12 -12 v-28 q0 -24 20 -34z" fill="#ffffffaa" stroke="#7C3650" stroke-width="4"/><circle cx="32" cy="80" r="7" fill="${c[0]}" stroke="#7C3650" stroke-width="2"/><circle cx="46" cy="86" r="6" fill="${c[1]||c[0]}" stroke="#7C3650" stroke-width="2"/><circle cx="52" cy="74" r="5" fill="${c[2]||c[0]}" stroke="#7C3650" stroke-width="2"/><path d="M22 50 q0 -12 8 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`}
 function float(text,x){
@@ -268,7 +282,7 @@ function shelf(d){
   its.sort((a,b)=>Number(!!b.buy)-Number(!!a.buy)||rnd(parseInt(a.id.slice(-5),16))-rnd(parseInt(b.id.slice(-5),16)));
   const tt=window.tr||(x=>x),tn=window.trName||((i,n)=>n),L=window.DANDANGO_LANG||"ja";
   const yen=p=>L==="ja"?`${Number(p).toLocaleString("ja-JP")}円（税込）`:`¥${Number(p).toLocaleString("en-US")} (tax incl.)`;
-  document.getElementById("items").innerHTML=its.map((it,i)=>`<article class="card${i===0?" today":""}" data-id="${esc(it.id)}" data-tags="${esc((it.tags||[]).join(" "))} ${esc(it.name)}">${i===0?`<span class="todaytag">${tt("きょうの1曲")}</span>`:""}<img src="${esc(it.photo)}" alt="${esc(tn(it.id,it.name))}" loading="lazy"><span class="badge ${esc(it.state)}">${esc(tt(it.label))}</span><h3>${esc(tn(it.id,it.name))}</h3>${it.story?`<p class="story">${esc(it.story)}</p>`:""}${it.price?`<p class="price">${yen(it.price)}</p>`:""}<button class="oto" data-id="${esc(it.id)}" aria-label="${esc(tn(it.id,it.name))}">${tt("♪ この子の音を聴く")}</button>${it.buy?`${Number.isFinite(it.shipping)?`<p class="price">${({ja:"送料",en:"Shipping",zh:"运费",ko:"배송비"}[L]||"Shipping")} ¥${Number(it.shipping).toLocaleString("ja-JP")} · ${({ja:"合計",en:"Total",zh:"合计",ko:"합계"}[L]||"Total")} ¥${(Number(it.price)+Number(it.shipping)).toLocaleString("ja-JP")}</p>`:""}<a class="buy" href="${esc(it.buy)}" rel="noopener">${tt("お迎えする")}</a>`:""}</article>`).join("");
+  document.getElementById("items").innerHTML=its.map((it,i)=>`<article class="card${i===0?" today":""}" data-id="${esc(it.id)}" data-tags="${esc((it.tags||[]).join(" "))} ${esc(it.name)}">${i===0?`<span class="todaytag">${tt("きょうの1曲")}</span>`:""}<img src="${esc(it.photo)}" alt="${esc(tn(it.id,it.name))}" loading="lazy"><span class="badge ${esc(it.state)}">${esc(tt(it.label))}</span><h3>${esc(tn(it.id,it.name))}</h3>${it.story?`<p class="story">${esc(it.story)}</p>`:""}${it.price?`<p class="price">${yen(it.price)}</p>`:""}<button class="oto" data-id="${esc(it.id)}" aria-label="${esc(tn(it.id,it.name))}">${tt("♪ この輪の音を聴く")}</button>${it.buy?`${Number.isFinite(it.shipping)?`<p class="price">${({ja:"送料",en:"Shipping",zh:"运费",ko:"배송비"}[L]||"Shipping")} ¥${Number(it.shipping).toLocaleString("ja-JP")} · ${({ja:"合計",en:"Total",zh:"合计",ko:"합계"}[L]||"Total")} ¥${(Number(it.price)+Number(it.shipping)).toLocaleString("ja-JP")}</p>`:""}<a class="buy" href="${esc(it.buy)}" rel="noopener">${tt("お迎えする")}</a>`:""}</article>`).join("");
   const n=its.filter(i=>i.buy).length;
   // 見出しは「実際に買える数」だけを言う。0件なら準備中
   if(!n)document.getElementById("status").textContent=tt("もうすぐオープン｜30作品を準備中").replace("30",its.length);
@@ -279,10 +293,10 @@ fetch("/api/products").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fet
 // ビーズの歌：ブレスレットは輪になった楽譜。輪を1周＝2小節のビートとメロディ
 const player=new Audio();let playing=null;
 document.addEventListener("click",e=>{const b=e.target.closest(".oto");if(!b)return;
-  if(playing===b){player.pause();b.textContent=(window.tr||(x=>x))("♪ この子の音を聴く");playing=null;return}
-  if(playing)playing.textContent=(window.tr||(x=>x))("♪ この子の音を聴く");
+  if(playing===b){player.pause();b.textContent=(window.tr||(x=>x))("♪ この輪の音を聴く");playing=null;return}
+  if(playing)playing.textContent=(window.tr||(x=>x))("♪ この輪の音を聴く");
   player.src=`oto/${b.dataset.id}.mp3`;player.play();b.textContent=(window.tr||(x=>x))("■ とめる");playing=b});
-player.onended=()=>{if(playing){playing.textContent=(window.tr||(x=>x))("♪ この子の音を聴く");playing=null}};
+player.onended=()=>{if(playing){playing.textContent=(window.tr||(x=>x))("♪ この輪の音を聴く");playing=null}};
 
 // ビートでつくる：32マス＝輪の32粒。ビーズの歌（bead_song.py）の逆向き
 (()=>{const N=32,PAL=["#FF6B9D","#7FD8E8","#FFD166","#B39DDB","#81C784","#FF9E80"],PENTA=[0,2,4,7,9];
@@ -309,7 +323,7 @@ document.getElementById("bclear").onclick=()=>{st.fill(null);col.fill(0);draw()}
 document.getElementById("brand").onclick=()=>{for(let i=0;i<N;i++){const r=Math.random();st[i]=i%8===0?"kick":r<.35?"hat":r<.65?"note":r<.75?"kick":null;col[i]=Math.floor(Math.random()*PAL.length)}draw()};
 document.getElementById("brand").click();})();
 
-// ことばで変わる棚：言葉（日英中韓）→ 意味のタグ → 合う作品が前に出て光り、お店の色が変わり、いちばん合う子の音が鳴る
+// ことばで変わる棚：言葉（日英中韓）→ 意味のタグ → 合う作品が前に出て光り、お店の色が変わり、いちばん合う輪の音が鳴る
 (()=>{const MOOD={pink:"#FF8FB8",purple:"#B39DDB",aqua:"#7FD8E8",blue:"#7EA8F8",green:"#8FD6A0",yellow:"#FFD166",orange:"#FFB074",gold:"#E8BE60",white:"#F4EEE6",silver:"#B9BCC6"};
 const W=[[/ピンク|もも|さくら|いちご|かわい|pink|cute|粉|樱|핑크|분홍|귀여/i,["pink","heart","candy"]],[/むらさき|紫|ラベンダー|よる|夜|ゆめ|夢|purple|night|dream|lavender|보라|밤|꿈/i,["purple","night"]],
 [/みずいろ|水色|うみ|海|なつ|夏|プール|ソーダ|そら|空|aqua|sea|ocean|summer|sky|soda|海洋|夏天|天空|바다|여름|하늘/i,["aqua","blue"]],[/あお|青|blue|蓝|파랑/i,["blue","aqua"]],
