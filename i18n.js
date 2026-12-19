@@ -5,7 +5,7 @@ const T = {
 "すきな色やきもちを、言ってみて": {en:"Say a color or a feeling you like", zh:"说说你喜欢的颜色或心情", ko:"좋아하는 색이나 기분을 말해 보세요"},
 "ピンク、うみ、ほし、よる、きらきら…": {en:"pink, sea, star, night, sparkle…", zh:"粉色、大海、星星、夜晚、闪闪…", ko:"핑크, 바다, 별, 밤, 반짝반짝…"},
 "マイクで話す": {en:"Speak", zh:"用麦克风说", ko:"마이크로 말하기"},
-"どこかの海から流れ着いた、ひとつだけの輪。": {en:"A single ring, washed ashore from some faraway sea.", zh:"从某片海漂来的，独一无二的环。", ko:"어딘가의 바다에서 떠밀려 온, 단 하나의 고리."},
+"どこかから流れ着いた、ふしぎな輪。": {en:"A mysterious ring, washed ashore from somewhere.", zh:"从某处漂来的，神秘的环。", ko:"어딘가에서 떠밀려 온, 신비로운 고리."},
 "もうすぐオープン｜作品を準備中": {en:"Opening soon — pieces in preparation", zh:"即将开业｜作品准备中", ko:"곧 오픈｜작품 준비 중"},
 "もうすぐオープン｜30作品を準備中": {en:"Opening soon — 30 pieces in preparation", zh:"即将开业｜30件作品准备中", ko:"곧 오픈｜30개 작품 준비 중"},
 "オープン中｜いま30作品をお迎えできます": {en:"Open now — 30 one-of-a-kind pieces are waiting for you", zh:"营业中｜现在有30件作品等你带回家", ko:"영업 중｜지금 30개의 작품을 데려갈 수 있어요"},
@@ -25,14 +25,12 @@ const T = {
 "🌊 ひろったビン": {en:"🌊 Bottles you found", zh:"🌊 捡到的瓶子", ko:"🌊 주운 병"},
 "海に浮かぶビンをタップしてね": {en:"Tap a bottle floating on the sea", zh:"点一下海上漂着的瓶子", ko:"바다에 떠 있는 병을 눌러 보세요"},
 "ビートでつくる": {en:"Make it from a beat", zh:"用节奏来做", ko:"비트로 만들기"},
-"マスをタップしてリズムを打つと、それがブレスレットの設計図になるよ。輪を1周＝2小節。": {en:"Tap the cells to play a rhythm — it becomes the blueprint for a bracelet. One lap of the ring = two bars.", zh:"点格子打出节奏，它就会变成手链的设计图。绕一圈＝两小节。", ko:"칸을 눌러 리듬을 치면 그게 팔찌의 설계도가 돼요. 한 바퀴 = 2마디."},
 "▶ 鳴らす": {en:"▶ Play", zh:"▶ 播放", ko:"▶ 재생"},
 "まっさら": {en:"Clear", zh:"清空", ko:"지우기"},
 "おまかせ": {en:"Surprise me", zh:"随机", ko:"맡기기"},
 "おみせの棚": {en:"The shelf", zh:"小店的货架", ko:"가게 선반"},
-"ブレスレットは、輪になった楽譜。": {en:"A bracelet is a score, closed into a ring.", zh:"手链，是一份连成圆圈的乐谱。", ko:"팔찌는 둥글게 이어진 악보예요."},
-"この世界にひとつだけの、その子の音です。": {en:"It is that piece's own sound — the only one in the world.", zh:"这是世界上独一无二、属于它的声音。", ko:"세상에 하나뿐인, 그 아이의 소리예요."},
-"♪ この子の音を聴く": {en:"♪ Hear its sound", zh:"♪ 听听它的声音", ko:"♪ 이 아이의 소리 듣기"},
+"世界にひとつ、その輪だけの音です": {en:"A one-of-a-kind sound, unique to this ring.", zh:"世界上独一无二、只属于这个环的声音。", ko:"세상에 하나뿐인, 이 고리만의 소리예요."},
+"♪ この輪の音を聴く": {en:"♪ Hear this ring's sound", zh:"♪ 聆听这个环的声音", ko:"♪ 이 고리의 소리 듣기"},
 "■ とめる": {en:"■ Stop", zh:"■ 停止", ko:"■ 멈추기"},
 "お迎えする": {en:"Take it home", zh:"带它回家", ko:"데려가기"},
 "あと1個": {en:"Only 1", zh:"仅剩1件", ko:"1개 남음"},
@@ -41,7 +39,6 @@ const T = {
 "ひとつずつ、世界にひとつだけ。値段とサイズが決まったものから「お迎え」できるようになるよ。": {en:"Each one exists only once. Pieces can be welcomed home once their price and size are set.", zh:"每一个，世上只有一个。定好价格和尺寸的，就可以带回家。", ko:"하나하나, 세상에 단 하나. 가격과 크기가 정해진 것부터 데려갈 수 있어요."},
 "ひとつずつ、世界にひとつだけ。どこから来たのかは、輪だけが知っている。": {en:"Each one exists only once. Where it came from, only the ring knows.", zh:"每一个，世上只有一个。它从哪里来，只有环自己知道。", ko:"하나하나, 세상에 단 하나. 어디서 왔는지는 고리만 알아요."},
 "きょうの1曲": {en:"Today's song", zh:"今日一曲", ko:"오늘의 한 곡"},
-"粒をひとつずつ1周たどると、2小節の音楽になります。色の粒はメロディ、白い粒はハイハット、金具はキック。": {en:"Follow the beads one lap around and you get two bars of music. Colored beads are melody, white beads are hi-hat, metal parts are kick.", zh:"沿着珠子绕一圈，就是两小节音乐。彩色珠子是旋律，白色珠子是踩镲，金属配件是底鼓。", ko:"비즈를 한 바퀴 따라가면 2마디의 음악이 돼요. 색 비즈는 멜로디, 흰 비즈는 하이햇, 금속 장식은 킥."}
 };
 const N = { // 作品名（id末尾6桁）
 "0a4651":["Bunny Pearl","兔子珍珠","토끼 진주"],"cd6717":["Purple Star Pearl","紫色星星珍珠","보라 별 진주"],"163aa9":["Long Lavender Loop","长长的薰衣草圈","긴 라벤더 고리"],

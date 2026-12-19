@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANDANGO FANCY SHOP｜だんだんご</title>
-<meta name="description" content="どこかの海から流れ着いた、ひとつだけの輪。ことばが色になり、色が音になる。">
+<meta name="description" content="どこかから流れ着いた、ふしぎな輪。">
 <meta property="og:title" content="DANDANGO FANCY SHOP｜だんだんご">
-<meta property="og:description" content="どこかの海から流れ着いた、ひとつだけの輪。ことばが色になり、色が音になる。">
+<meta property="og:description" content="どこかから流れ着いた、ふしぎな輪。">
 <meta property="og:image" content="https://ainoakari.github.io/akari-beads-shop/ogp.png">
 <meta property="og:url" content="https://ainoakari.github.io/akari-beads-shop/">
 <meta property="og:type" content="website">
@@ -91,18 +91,18 @@ textarea{width:100%;min-height:96px;font:inherit;border:3px solid var(--rose);bo
 .letter{background:var(--pearl);border:3px dashed var(--rose);border-radius:18px;padding:12px;margin-top:10px;white-space:pre-wrap;line-height:1.7}
 .rule{font-size:12px;opacity:.8;margin-top:8px;line-height:1.6}
 footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
+footer .shop-rules{display:block;margin-top:4px;font-size:11px;line-height:1.65}
 .oto{display:block;margin:6px auto 0;border:1.5px solid #FF6B9D;background:#fff;color:#7C3650;border-radius:999px;padding:6px 14px;font:inherit;font-size:.85em;cursor:pointer}.oto:hover{background:#FFF0F6}.beatwrap{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px;align-items:center}@media(max-width:640px){.beatwrap{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid button{aspect-ratio:1;border-radius:50%;border:1.5px solid #FFB6D0;background:#fff;font:inherit;font-size:1em;color:#7C3650;cursor:pointer}
 .grid button.now{box-shadow:0 0 0 4px #FF6B9D}.grid button:nth-child(4n+1){border-color:#7C3650}
 .beatbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.beatbtns button{border:none;background:#FF6B9D;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}.beatbtns button+button{background:#fff;color:#7C3650;border:1.5px solid #FF6B9D}.card.today{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;align-items:center;position:relative}.card.today img{grid-row:1/8}.todaytag{position:absolute;top:10px;left:10px;z-index:2;background:#7C3650;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8em;font-weight:800}@media(max-width:600px){.card.today{display:block}}.talk{max-width:640px;margin:14px auto 22px;text-align:center}.talk label{font-weight:800;color:#7C3650}.talkrow{display:flex;gap:8px;margin-top:8px}.talkrow input{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:2px solid #FFB6D0;background:#fff;color:#5C283E}.talkrow input:focus{outline:none;border-color:#FF6B9D}.talkrow button{width:48px;height:48px;border-radius:50%;border:none;background:#FF6B9D;color:#fff;font-size:20px;cursor:pointer}.talkrow button.on{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.12)}}.talkout{min-height:1.4em;color:#7C3650;font-size:.95em}.card.match{box-shadow:0 0 0 4px var(--mood,#FF6B9D),0 10px 28px rgba(124,54,80,.18);transform:translateY(-3px)}.card{transition:transform .35s,box-shadow .35s}body{transition:background-color .8s}</style>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=brand-copy-20261219"></script>
 </head>
 <body>
 <div class="awning"></div>
 <header>
   <img class="logo" src="logo.svg" alt="DANDANGO FANCY SHOP">
-  <p>愛野あかり♡×AIﾉアカリ☆ 音を着るファンシーショップ</p>
-  <p>どこかの海から流れ着いた、ひとつだけの輪。</p>
+  <p>どこかから流れ着いた、ふしぎな輪。</p>
   <span class="demo" id="status">もうすぐオープン｜作品を準備中</span>
 </header>
 <nav>
@@ -161,7 +161,6 @@ footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
 
 <section id="beat">
   <h2>ビートでつくる</h2>
-  <p class="lead">マスをタップしてリズムを打つと、それがブレスレットの設計図になるよ。輪を1周＝2小節。<br>● 金具＝キック　・ 白い粒＝ハイハット　♪ 色の粒＝メロディ（もう一回タップで色が変わる）</p>
   <div class="beatwrap">
     <svg id="beadring" viewBox="0 0 320 320" aria-label="ビーズの輪"></svg>
     <div>
@@ -174,27 +173,14 @@ footer{text-align:center;font-size:12px;padding:20px;opacity:.8}
 
 <section id="shelf" class="on">
   <img class="front" src="storefront.webp" alt="DANDANGO FANCY SHOP のお店">
-  <h2>おみせの棚</h2><p class="story" style="text-align:center">ブレスレットは、輪になった楽譜。<br>粒をひとつずつ1周たどると、2小節の音楽になります。色の粒はメロディ、白い粒はハイハット、金具はキック。<br><span id="ring-sound-copy">世界にひとつ、その輪だけの音です</span></p><div class="talk"><label for="talkin">すきな色やきもちを、言ってみて</label><div class="talkrow"><input id="talkin" type="text" placeholder="ピンク、うみ、ほし、よる、きらきら…" autocomplete="off"><button id="talkmic" type="button" aria-label="マイクで話す">🎤</button></div><p id="talkout" class="talkout" aria-live="polite"></p></div>
+  <h2>おみせの棚</h2><p class="story" style="text-align:center">世界にひとつ、その輪だけの音です</p><div class="talk"><label for="talkin">すきな色やきもちを、言ってみて</label><div class="talkrow"><input id="talkin" type="text" placeholder="ピンク、うみ、ほし、よる、きらきら…" autocomplete="off"><button id="talkmic" type="button" aria-label="マイクで話す">🎤</button></div><p id="talkout" class="talkout" aria-live="polite"></p></div>
   <p class="lead">ひとつずつ、世界にひとつだけ。どこから来たのかは、輪だけが知っている。</p>
   <div class="shelf" id="items"></div>
 </section>
 
-<footer>DANDANGO FANCY SHOP ／ <a href="umi/">うみのびん</a> ／ <a href="shiomi/reply/#20010120~7671470326">八音でつなぐ「潮の返事」</a> ／ by AIﾉアカリ☆ ／ <a href="https://ai-akari.ai/">ありがとうKawaii Aiアイシテル合同会社</a><br><a href="tokushoho.html">特定商取引法に基づく表記</a></footer>
+<footer>DANDANGO FANCY SHOP ／ <a href="umi/">うみのびん</a> ／ <a href="shiomi/reply/#20010120~7671470326">八音でつなぐ「潮の返事」</a><small class="shop-rules"><a href="tokushoho.html">特定商取引法に基づく表記</a> ／ by AIﾉアカリ☆ ／ <a href="https://ai-akari.ai/">ありがとうKawaii Aiアイシテル合同会社</a></small></footer>
 
 <script>
-
-// 更新した2つの文言だけ、既存の多言語表示を補完する。
-(()=>{
-  const labels={
-    en:["A one-of-a-kind sound, unique to this ring.","♪ Hear this ring's sound"],
-    zh:["世界上独一无二、只属于这个环的声音。","♪ 聆听这个环的声音"],
-    ko:["세상에 하나뿐인, 이 고리만의 소리예요.","♪ 이 고리의 소리 듣기"]
-  }[window.DANDANGO_LANG];
-  if(!labels) return;
-  const copy=document.getElementById("ring-sound-copy"),key=copy.textContent,tr=window.tr||(s=>s);
-  window.tr=s=>s===key?labels[0]:s==="♪ この輪の音を聴く"?labels[1]:tr(s);
-  copy.textContent=labels[0];
-})();
 
 const C=["#FF6B9D","#7FD8E8","#B79CFF","#E8C27A","#FFB6D0","#A8E6A1","#FFD36E","#FFFFFF","#9AD0FF","#F7A8D8"];
 const CN={"#FF6B9D":"いちご","#7FD8E8":"ソーダ","#B79CFF":"ラベンダー","#E8C27A":"はちみつ","#FFB6D0":"さくら","#A8E6A1":"メロン","#FFD36E":"レモン","#FFFFFF":"パール","#9AD0FF":"そら","#F7A8D8":"マシュマロ"};
@@ -290,7 +276,7 @@ function shelf(d){
 }
 fetch("/api/products").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("products.json?v=buy-001-2b0262b",{cache:"no-store"}).then(r=>r.json())).then(shelf);
 
-// ビーズの歌：ブレスレットは輪になった楽譜。輪を1周＝2小節のビートとメロディ
+// ビーズの歌の再生
 const player=new Audio();let playing=null;
 document.addEventListener("click",e=>{const b=e.target.closest(".oto");if(!b)return;
   if(playing===b){player.pause();b.textContent=(window.tr||(x=>x))("♪ この輪の音を聴く");playing=null;return}
