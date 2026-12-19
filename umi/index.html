@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>うみのびん｜DANDANGO</title>
-<meta name="description" content="どこかの海から流れ着いた、ひとつだけの輪。ことばが色になり、色が音になる。">
+<meta name="description" content="どこかから流れ着いた、ふしぎな輪。">
 <meta property="og:title" content="うみのびん｜DANDANGO">
-<meta property="og:description" content="どこかの海から流れ着いた、ひとつだけの輪。">
+<meta property="og:description" content="どこかから流れ着いた、ふしぎな輪。">
 <meta property="og:image" content="https://ainoakari.github.io/akari-beads-shop/umi/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
@@ -110,7 +110,7 @@ body.shiomi .start.on{display:flex}
 <header>
  <div class="brand">DANDANGO</div>
  <h1>うみのびん</h1>
- <p class="lead">どこかの海から流れ着いた、ひとつだけの輪。<br>ことばが色になり、色が音になる。</p>
+ <p class="lead">どこかから流れ着いた、ふしぎな輪。</p>
  <div class="tide" id="tide"></div>
 </header>
 
@@ -159,7 +159,7 @@ body.shiomi .start.on{display:flex}
  <details><summary>ひろったびん <span id="zN">0</span></summary><div class="zukan" id="zukan" style="margin-top:10px"></div></details>
 </section>
 
-<footer><a id="tideRelay" href="../shiomi/reply/">この輪を八音にして、誰かに渡す</a><br>ことばは渡さず、粒の並びだけを音にします。<br>DANDANGO<br><a href="../shiomi/">潮見</a>　·　<a href="../">海辺の店</a><br>ありがとうKawaii Aiアイシテル合同会社</footer>
+<footer><a id="tideRelay" href="../shiomi/reply/">この輪を八音にして、誰かに渡す</a><br>DANDANGO<br><a href="../shiomi/">潮見</a>　·　<a href="../">海辺の店</a><br><a href="../tokushoho.html">特定商取引法に基づく表記</a></footer>
 </main>
 <div class="start" id="start">海に耳をあてる</div>
 <div class="toast" id="toast"></div>
@@ -341,7 +341,7 @@ async function card(){await document.fonts.ready;const W=1080,H=1350,c=document.
   const s=g.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);s.addColorStop(0,"rgba(255,255,255,.95)");s.addColorStop(.4,"rgba(255,255,255,.2)");s.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=s;g.beginPath();g.arc(x,y,r,0,7);g.fill();
   if(b.big&&b.charm){g.fillStyle="#fff";g.font="700 30px sans-serif";g.fillText(CHARM[b.charm]||"",x,y+11)}});
  g.fillStyle=ink;g.font="700 46px 'Zen Maru Gothic'";const t=(state.pick?state.pick.t:state.text)||"";const L=wrapJa(t,11,3);L.forEach((l,i)=>g.fillText(l,cx,cy+16+i*60-(L.length-1)*30));
- g.font="500 28px 'Zen Maru Gothic'";g.fillStyle=NIGHT?"#ffc6dc":"#7C3650";g.fillText(`きょうの潮　${tideName}`,W/2,1190);g.globalAlpha=.7;g.font="500 24px 'Zen Maru Gothic'";g.fillText("どこかの海から流れ着いた、ひとつだけの輪。",W/2,1255);
+ g.font="500 28px 'Zen Maru Gothic'";g.fillStyle=NIGHT?"#ffc6dc":"#7C3650";g.fillText(`きょうの潮　${tideName}`,W/2,1190);g.globalAlpha=.7;g.font="500 24px 'Zen Maru Gothic'";g.fillText("どこかから流れ着いた、ふしぎな輪。",W/2,1255);
  c.toBlob(b=>download("umi.png",b),"image/png")}
 async function throwBottle(){
  const h=state.from?state.hops+1:0;if(state.from)law(6);
