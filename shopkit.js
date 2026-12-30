@@ -107,7 +107,7 @@ function open(card) {
 }
 const items = document.getElementById("items");
 items.addEventListener("click", e => { if (e.target.closest("a,button")) return; const c = e.target.closest(".card"); if (c) open(c); });
-items.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("h3")) open(e.target.closest(".card")); });
+items.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("h3")) { e.preventDefault(); if (!e.repeat) open(e.target.closest(".card")); } });
 const reach = () => items.querySelectorAll(".card h3:not([tabindex])").forEach(h => { h.tabIndex = 0; h.setAttribute("role", "button"); });
 new MutationObserver(reach).observe(items, {childList: true}); reach();
 if (location.hash === "#guide") show("guide");
