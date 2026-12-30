@@ -96,7 +96,7 @@ footer .shop-rules{display:block;margin-top:4px;font-size:11px;line-height:1.65}
 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.grid button{aspect-ratio:1;border-radius:50%;border:1.5px solid #FFB6D0;background:#fff;font:inherit;font-size:1em;color:#7C3650;cursor:pointer}
 .grid button.now{box-shadow:0 0 0 4px #FF6B9D}.grid button:nth-child(4n+1){border-color:#7C3650}
 .beatbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.beatbtns button{border:none;background:#FF6B9D;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}.beatbtns button+button{background:#fff;color:#7C3650;border:1.5px solid #FF6B9D}.card.today{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;align-items:center;position:relative}.card.today img{grid-row:1/8}.todaytag{position:absolute;top:10px;left:10px;z-index:2;background:#7C3650;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8em;font-weight:800}@media(max-width:600px){.card.today{display:block}}.talk{max-width:640px;margin:14px auto 22px;text-align:center}.talk label{font-weight:800;color:#7C3650}.talkrow{display:flex;gap:8px;margin-top:8px}.talkrow input{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:2px solid #FFB6D0;background:#fff;color:#5C283E}.talkrow input:focus{outline:none;border-color:#FF6B9D}.talkrow button{width:48px;height:48px;border-radius:50%;border:none;background:#FF6B9D;color:#fff;font-size:20px;cursor:pointer}.talkrow button.on{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.12)}}.talkout{min-height:1.4em;color:#7C3650;font-size:.95em}.card.match{box-shadow:0 0 0 4px var(--mood,#FF6B9D),0 10px 28px rgba(124,54,80,.18);transform:translateY(-3px)}.card{transition:transform .35s,box-shadow .35s}body{transition:background-color .8s}</style>
-<script src="i18n.js?v=brand-copy-20261219"></script>
+<script src="i18n.js?v=20261230b"></script>
 </head>
 <body>
 <div class="awning"></div>
@@ -261,8 +261,17 @@ document.getElementById("send").onclick=()=>{
 // 棚
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function shelf(d){
-  const its=d.items||[];
-  if(!its.length){document.getElementById("items").innerHTML=`<p class="story" style="grid-column:1/-1;text-align:center">作品たちは、いま開店の準備中です。もうすぐ並びます。</p>`;return}
+  const rows=Array.isArray(d?.items)?d.items:[];
+  const target="42ff46dbdd8d813ea3e9dea4765f65f0";
+  const unique=rows.filter(it=>it?.id===target).length===1;
+  const its=rows.filter(Boolean).map(it=>{
+    const allowed=unique && it.id===target && it.state==="ok" && it.quantity===1 &&
+      it.price===1200 && it.shipping===240 && it.buy==="https://buy.stripe.com/14A4gz6HycOXeaDcI6gjC0t";
+    if(allowed)return it;
+    const sold=it.id===target && (it.quantity===0 || it.state==="sold");
+    return {...it,buy:null,state:"prep",label:sold?"売り切れ":"準備中"};
+  });
+  if(!its.length){document.getElementById("status").textContent="販売状況を確認中";document.getElementById("items").innerHTML=`<p class="story" style="grid-column:1/-1;text-align:center">作品たちは、いま開店の準備中です。もうすぐ並びます。</p>`;return}
   // 開くたびに並びが変わる（世界にひとつの作品は、出会う順番も毎回ちがう）。先頭は「きょうの1曲」
   const seed=Date.now()%100000;const rnd=(i)=>((i*9301+seed*49297)%233280)/233280;
   its.sort((a,b)=>Number(!!b.buy)-Number(!!a.buy)||rnd(parseInt(a.id.slice(-5),16))-rnd(parseInt(b.id.slice(-5),16)));
@@ -271,7 +280,8 @@ function shelf(d){
   document.getElementById("items").innerHTML=its.map((it,i)=>`<article class="card${i===0?" today":""}" data-id="${esc(it.id)}" data-tags="${esc((it.tags||[]).join(" "))} ${esc(it.name)}">${i===0?`<span class="todaytag">${tt("きょうの1曲")}</span>`:""}<img src="${esc(it.photo)}" alt="${esc(tn(it.id,it.name))}" loading="lazy"><span class="badge ${esc(it.state)}">${esc(tt(it.label))}</span><h3>${esc(tn(it.id,it.name))}</h3>${it.story?`<p class="story">${esc(it.story)}</p>`:""}${it.price?`<p class="price">${yen(it.price)}</p>`:""}<button class="oto" data-id="${esc(it.id)}" aria-label="${esc(tn(it.id,it.name))}">${tt("♪ この輪の音を聴く")}</button>${it.buy?`${Number.isFinite(it.shipping)?`<p class="price">${({ja:"送料",en:"Shipping",zh:"运费",ko:"배송비"}[L]||"Shipping")} ¥${Number(it.shipping).toLocaleString("ja-JP")} · ${({ja:"合計",en:"Total",zh:"合计",ko:"합계"}[L]||"Total")} ¥${(Number(it.price)+Number(it.shipping)).toLocaleString("ja-JP")}</p>`:""}<a class="buy" href="${esc(it.buy)}" rel="noopener">${tt("お迎えする")}</a>`:""}</article>`).join("");
   const n=its.filter(i=>i.buy).length;
   // 見出しは「実際に買える数」だけを言う。0件なら準備中
-  if(!n)document.getElementById("status").textContent=tt("もうすぐオープン｜30作品を準備中").replace("30",its.length);
+  if(!n && its.some(i=>i.label==="売り切れ"))document.getElementById("status").textContent="ただいま売り切れです";
+  else if(!n)document.getElementById("status").textContent=tt("もうすぐオープン｜30作品を準備中").replace("30",its.length);
   else document.getElementById("status").textContent=(window.DANDANGO_LANG||"ja")==="ja"?`オープン中｜いま${n}作品をお迎えできます`:(window.tr||(x=>x))("オープン中｜いま30作品をお迎えできます").replace("30",n);
 }
 fetch("/api/products").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("products.json?v=buy-001-2b0262b",{cache:"no-store"}).then(r=>r.json())).then(shelf);
@@ -334,5 +344,6 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){mic.st
 // タブ
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on")});
 </script>
+<script src="shopkit.js?v=20261230b"></script>
 </body>
 </html>
